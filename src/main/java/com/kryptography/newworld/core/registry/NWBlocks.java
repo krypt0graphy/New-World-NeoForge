@@ -1,5 +1,6 @@
 package com.kryptography.newworld.core.registry;
 
+import com.kryptography.newworld.core.registry.NWSoundEvents.NWSoundTypes;
 import com.kryptography.newworld.common.blocks.ChiseledFirBookshelfBlock;
 import com.kryptography.newworld.common.blocks.MossSproutsBlock;
 import com.kryptography.newworld.common.blocks.TombstoneBlock;
@@ -78,17 +79,17 @@ public class NWBlocks {
 
 
 
-	public static final DeferredBlock<Block> LOAM = BLOCKS.createBlock("loam", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).strength(1.2F, 3f).sound(SoundType.PACKED_MUD)));
+	public static final DeferredBlock<Block> LOAM = BLOCKS.createBlock("loam", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).strength(1.2F, 3f).sound(NWSoundTypes.LOAM)));
 	public static final DeferredBlock<StairBlock> LOAM_STAIRS = BLOCKS.createBlock("loam_stairs", () -> new StairBlock(LOAM.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(LOAM.get())));
 	public static final DeferredBlock<SlabBlock> LOAM_SLAB = BLOCKS.createBlock("loam_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(LOAM.get())));
 	public static final DeferredBlock<WallBlock> LOAM_WALL = BLOCKS.createBlock("loam_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(LOAM.get())));
 
-	public static final DeferredBlock<Block> LOAM_BRICKS = BLOCKS.createBlock("loam_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(LOAM.get()).sound(SoundType.MUD_BRICKS)));
+	public static final DeferredBlock<Block> LOAM_BRICKS = BLOCKS.createBlock("loam_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(LOAM.get()).sound(NWSoundTypes.LOAM_BRICKS)));
 	public static final DeferredBlock<StairBlock> LOAM_BRICK_STAIRS = BLOCKS.createBlock("loam_brick_stairs", () -> new StairBlock(LOAM_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(LOAM_BRICKS.get())));
 	public static final DeferredBlock<SlabBlock> LOAM_BRICK_SLAB = BLOCKS.createBlock("loam_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(LOAM_BRICKS.get())));
 	public static final DeferredBlock<WallBlock> LOAM_BRICK_WALL = BLOCKS.createBlock("loam_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(LOAM_BRICKS.get())));
 
-	public static final DeferredBlock<Block> LOAM_TILES = BLOCKS.createBlock("loam_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(LOAM.get()).sound(SoundType.MUD_BRICKS)));
+	public static final DeferredBlock<Block> LOAM_TILES = BLOCKS.createBlock("loam_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(LOAM.get()).sound(NWSoundTypes.LOAM_BRICKS)));
 	public static final DeferredBlock<StairBlock> LOAM_TILE_STAIRS = BLOCKS.createBlock("loam_tile_stairs", () -> new StairBlock(LOAM_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(LOAM_TILES.get())));
 	public static final DeferredBlock<SlabBlock> LOAM_TILE_SLAB = BLOCKS.createBlock("loam_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(LOAM_TILES.get())));
 	public static final DeferredBlock<WallBlock> LOAM_TILE_WALL = BLOCKS.createBlock("loam_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(LOAM_TILES.get())));

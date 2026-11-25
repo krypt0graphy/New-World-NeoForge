@@ -1,0 +1,90 @@
+{
+  "block.loam.break": {
+    "sounds": [
+      "newworld:block/loam/break1",
+      "newworld:block/loam/break2",
+      "newworld:block/loam/break3",
+      "newworld:block/loam/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.loam.fall": {
+    "sounds": [
+      "newworld:block/loam/step1",
+      "newworld:block/loam/step2",
+      "newworld:block/loam/step3",
+      "newworld:block/loam/step4"
+    ]
+  },
+  "block.loam.hit": {
+    "sounds": [
+      "newworld:block/loam/step1",
+      "newworld:block/loam/step2",
+      "newworld:block/loam/step3",
+      "newworld:block/loam/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.loam.place": {
+    "sounds": [
+      "newworld:block/loam/break1",
+      "newworld:block/loam/break2",
+      "newworld:block/loam/break3",
+      "newworld:block/loam/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.loam.step": {
+    "sounds": [
+      "newworld:block/loam/step1",
+      "newworld:block/loam/step2",
+      "newworld:block/loam/step3",
+      "newworld:block/loam/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.loam_bricks.break": {
+    "sounds": [
+      "newworld:block/loam/bricks/break1",
+      "newworld:block/loam/bricks/break2",
+      "newworld:block/loam/bricks/break3",
+      "newworld:block/loam/bricks/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.loam_bricks.fall": {
+    "sounds": [
+      "newworld:block/loam/bricks/step1",
+      "newworld:block/loam/bricks/step2",
+      "newworld:block/loam/bricks/step3",
+      "newworld:block/loam/bricks/step4"
+    ]
+  },
+  "block.loam_bricks.hit": {
+    "sounds": [
+      "newworld:block/loam/bricks/step1",
+      "newworld:block/loam/bricks/step2",
+      "newworld:block/loam/bricks/step3",
+      "newworld:block/loam/bricks/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.loam_bricks.place": {
+    "sounds": [
+      "newworld:block/loam/bricks/break1",
+      "newworld:block/loam/bricks/break2",
+      "newworld:block/loam/bricks/break3",
+      "newworld:block/loam/bricks/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.loam_bricks.step": {
+    "sounds": [
+      "newworld:block/loam/bricks/step1",
+      "newworld:block/loam/bricks/step2",
+      "newworld:block/loam/bricks/step3",
+      "newworld:block/loam/bricks/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  }
+}

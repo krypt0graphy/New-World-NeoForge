@@ -6,7 +6,6 @@ import com.kryptography.newworld.core.data.client.NWItemModelProvider;
 import com.kryptography.newworld.core.data.server.*;
 import com.kryptography.newworld.core.data.server.loot.NWBlockLootProvider;
 import com.kryptography.newworld.core.data.server.loot.NWChestLootProvider;
-import com.kryptography.newworld.core.data.server.loot.NWGlobalLootModifierProvider;
 import com.kryptography.newworld.core.data.server.tags.NWBiomeTagsProvider;
 import com.kryptography.newworld.core.data.server.tags.NWBlockTagsProvider;
 import com.kryptography.newworld.core.data.server.tags.NWItemTagsProvider;
@@ -46,6 +45,7 @@ import java.util.concurrent.CompletableFuture;
 public class NewWorld {
 	public static final String MOD_ID = "newworld";
 	public static final RegistryHelper REGISTRY_HELPER = new RegistryHelper(MOD_ID);
+
 	public static ResourceLocation id(String path) {
 		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
@@ -53,8 +53,8 @@ public class NewWorld {
 	public NewWorld(IEventBus bus) {
 		NWBlocks.BLOCKS.register(bus);
 		NWItems.ITEMS.register(bus);
+		NWSoundEvents.SOUNDS.register(bus);
 		NWBlockEntityTypes.BLOCK_ENTITIES.register(bus);
-		NWLootModifiers.LOOT_MODIFIERS.register(bus);
 		NWFeatures.FEATURES.register(bus);
 		NWStructureTypes.STRUCTURE_TYPES.register(bus);
 		NWStats.STATS.register(bus);
@@ -101,7 +101,6 @@ public class NewWorld {
 		gen.addProvider(server, new NWRecipeProvider(packOutput, lookup));
 		gen.addProvider(server, NWAdvancementProvider.create(packOutput, lookup, existingFileHelper));
 		gen.addProvider(server, new LootTableProvider(packOutput, Collections.emptySet(), List.of(new LootTableProvider.SubProviderEntry(NWChestLootProvider::new, LootContextParamSets.CHEST), new LootTableProvider.SubProviderEntry(NWBlockLootProvider::new, LootContextParamSets.BLOCK)), lookup));
-		gen.addProvider(server, new NWGlobalLootModifierProvider(packOutput, lookup));
 		gen.addProvider(server, new NWDataMapProvider(packOutput, lookup));
 
 		gen.addProvider(client, new NWItemTagsProvider(packOutput, lookup, blockTagsProvider.contentsGetter(), existingFileHelper));
