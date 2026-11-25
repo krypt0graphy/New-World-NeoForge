@@ -18,7 +18,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
-import net.neoforged.neoforge.common.conditions.NotCondition;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -137,8 +136,7 @@ public class NWRecipeProvider extends BlueprintRecipeProvider {
 			.pattern("###")
 			.group("wooden_bookshelf")
 			.unlockedBy("has_book", has(Items.BOOK))
-			.save(recipeOutput.withConditions(NOMANSLAND_LOADED, new NotCondition(WOODWORKS_LOADED)),
-				NewWorld.id("fir_bookshelf_nml"));
+			.save(recipeOutput.withConditions(NOMANSLAND_LOADED), NewWorld.id("fir_bookshelf_nml"));
 
 		RecipeOutput woodworksOutput = recipeOutput.withConditions(WOODWORKS_LOADED);
 		leafPileRecipes(woodworksOutput, FIR_LEAVES.get(), FIR_LEAF_PILE.get());

@@ -3,13 +3,6 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "nomansland"
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:mod_loaded",
-        "modid": "woodworks"
-      }
     }
   ],
   "type": "minecraft:crafting_shaped",
