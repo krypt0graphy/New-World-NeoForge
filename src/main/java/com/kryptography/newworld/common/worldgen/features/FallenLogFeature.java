@@ -35,20 +35,28 @@ public class FallenLogFeature extends Feature<NoneFeatureConfiguration> {
 			return false;
 		}
 
-		level.setBlock(origin, NWBlocks.FIR_LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y), 2);
+		int gap = 2 + random.nextInt(2);
+		int length = MIN_LOG_LENGTH + random.nextInt(MAX_LOG_LENGTH - MIN_LOG_LENGTH + 1);
 
 		Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(random);
-		int gap = 2 + random.nextInt(2);
 		BlockPos.MutableBlockPos pos = origin.relative(direction, gap).mutable();
-
 		setGroundHeightForFallenLogStartPos(level, pos);
-
-		int length = MIN_LOG_LENGTH + random.nextInt(MAX_LOG_LENGTH - MIN_LOG_LENGTH + 1);
 
 		if (canPlaceEntireFallenLog(level, pos, direction, length)) {
 			placeFallenLog(level, random, pos, direction, length);
+		} else {
+			direction = random.nextBoolean() ? direction.getClockWise() : direction.getCounterClockWise();
+			pos = origin.relative(direction, gap).mutable();
+			setGroundHeightForFallenLogStartPos(level, pos);
+
+			if (canPlaceEntireFallenLog(level, pos, direction, length)) {
+				placeFallenLog(level, random, pos, direction, length);
+			} else if (random.nextInt(4) != 0) {
+				return false;
+			}
 		}
 
+		level.setBlock(origin, NWBlocks.FIR_LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y), 2);
 		return true;
 	}
 
@@ -110,6 +118,6 @@ public class FallenLogFeature extends Feature<NoneFeatureConfiguration> {
 	private boolean isValidGround(WorldGenLevel level, BlockPos pos) {
 		BlockState below = level.getBlockState(pos.below());
 		BlockState at = level.getBlockState(pos);
-		return level.canSeeSky(pos) && below.isSolid() && !below.is(Blocks.WATER) && !below.is(Blocks.LAVA) && at.is(BlockTags.REPLACEABLE);
+		return below.isSolid() && !below.is(Blocks.WATER) && !below.is(Blocks.LAVA) && at.is(BlockTags.REPLACEABLE);
 	}
 }
