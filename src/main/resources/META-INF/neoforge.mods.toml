@@ -20,6 +20,9 @@ authors="${mod_authors}"
 
 description='''${mod_description}'''
 
+[[mixins]]
+config="newworld.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

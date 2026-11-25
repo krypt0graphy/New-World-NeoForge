@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.kryptography.newworld.migration.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BoatFixMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
