@@ -27,10 +27,10 @@ public class NWBiomeSlices {
 		new NewWorldBiomeBuilder().addBiomes(entries::add);
 
 		context.register(WOODED_MEADOW_SLICE, new ModdedBiomeSlice(20,
-				MultiNoiseModdedBiomeProvider.builder()
-						.biomes(entries::forEach)
-						.area(WOODED_MEADOW_AREA, NWBiomes.WOODED_MEADOW)
-						.build(), LevelStem.OVERWORLD));
+			MultiNoiseModdedBiomeProvider.builder()
+				.biomes(entries::forEach)
+				.area(WOODED_MEADOW_AREA, NWBiomes.WOODED_MEADOW)
+				.build(), LevelStem.OVERWORLD));
 	}
 
 	public static ResourceKey<ModdedBiomeSlice> createKey(String name) {

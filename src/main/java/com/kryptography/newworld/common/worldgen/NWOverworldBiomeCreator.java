@@ -26,8 +26,7 @@ public class NWOverworldBiomeCreator {
 		return Mth.hsvToRgb(0.62222224F - f * 0.05F, 0.5F + f * 0.1F, 1.0F);
 	}
 
-	private static Biome biome(boolean hasPrecipitation, float temperature, float downfall, int waterColor, MobSpawnSettings.Builder spawnBuilder, BiomeGenerationSettings.Builder biomeBuilder, @Nullable Music music)
-	{
+	private static Biome biome(boolean hasPrecipitation, float temperature, float downfall, int waterColor, MobSpawnSettings.Builder spawnBuilder, BiomeGenerationSettings.Builder biomeBuilder, @Nullable Music music) {
 		return (new Biome.BiomeBuilder()).hasPrecipitation(hasPrecipitation).temperature(temperature).downfall(downfall).specialEffects((new BiomeSpecialEffects.Builder()).waterColor(waterColor).waterFogColor(329011).fogColor(12638463).skyColor(getSkyColor(temperature)).ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS).backgroundMusic(music).build()).mobSpawnSettings(spawnBuilder.build()).generationSettings(biomeBuilder.build()).build();
 	}
 
@@ -56,7 +55,7 @@ public class NWOverworldBiomeCreator {
 		addFeature(featureBuilder, GenerationStep.Decoration.VEGETAL_DECORATION, NWFeatures.NWPlacedFeatures.TREES_FIR);
 		addFeature(featureBuilder, GenerationStep.Decoration.VEGETAL_DECORATION, NWFeatures.NWPlacedFeatures.GLOW_LICHEN_WOODED_MEADOW);
 		addFeature(featureBuilder, GenerationStep.Decoration.VEGETAL_DECORATION, NWFeatures.NWPlacedFeatures.PATCH_BERRY_WOODED_MEADOW);
-		addFeature(featureBuilder, GenerationStep.Decoration.VEGETAL_DECORATION, NWFeatures.NWPlacedFeatures.PATCH_FERN_WOODED_MEADOW );
+		addFeature(featureBuilder, GenerationStep.Decoration.VEGETAL_DECORATION, NWFeatures.NWPlacedFeatures.PATCH_FERN_WOODED_MEADOW);
 		addFeature(featureBuilder, GenerationStep.Decoration.LOCAL_MODIFICATIONS, MiscOverworldPlacements.FOREST_ROCK);
 		addFeature(featureBuilder, GenerationStep.Decoration.LOCAL_MODIFICATIONS, NWFeatures.NWPlacedFeatures.FALLEN_FIR_LOG);
 
@@ -75,8 +74,7 @@ public class NWOverworldBiomeCreator {
 		return biome(true, 0.5F, 0.8F, 937679, spawnBuilder, featureBuilder, musicSound);
 	}
 
-	private static void addFeature(BiomeGenerationSettings.Builder builder, GenerationStep.Decoration step, ResourceKey<PlacedFeature> feature)
-	{
+	private static void addFeature(BiomeGenerationSettings.Builder builder, GenerationStep.Decoration step, ResourceKey<PlacedFeature> feature) {
 		builder.addFeature(step, feature);
 	}
 

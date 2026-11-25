@@ -21,43 +21,44 @@ public class NWBiomeModifiers {
 
 	public static final ResourceKey<BiomeModifier> LUSH_CAVE_MUD_PATCH = registerKey("lush_cave_mud_patch");
 	public static final ResourceKey<BiomeModifier> LUSH_CAVE_LOAM_ORE = registerKey("lush_cave_loam_ore");
+
 	public static void bootstrap(BootstrapContext<BiomeModifier> context) {
 		var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 		var biomes = context.lookup(Registries.BIOME);
 		HolderSet<Biome> taiga = context.lookup(Registries.BIOME).getOrThrow(BiomeTags.IS_TAIGA);
 
 		context.register(FIR_TAIGA, new AddFeaturesBiomeModifier(
-				taiga,
-				HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.TREES_FIR_SCARCE)),
-				GenerationStep.Decoration.VEGETAL_DECORATION
+			taiga,
+			HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.TREES_FIR_SCARCE)),
+			GenerationStep.Decoration.VEGETAL_DECORATION
 		));
 
 		context.register(FIR_MEADOW, new AddFeaturesBiomeModifier(
-				HolderSet.direct(biomes.getOrThrow(Biomes.MEADOW)),
-				HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.TREES_FIR_MEADOW)),
-				GenerationStep.Decoration.VEGETAL_DECORATION
+			HolderSet.direct(biomes.getOrThrow(Biomes.MEADOW)),
+			HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.TREES_FIR_MEADOW)),
+			GenerationStep.Decoration.VEGETAL_DECORATION
 		));
 
 		context.register(BIRCH_CHERRY_GROVE, new AddFeaturesBiomeModifier(
-				HolderSet.direct(biomes.getOrThrow(Biomes.CHERRY_GROVE)),
-				HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.BIRCH_CHERRY_GROVE)),
-				GenerationStep.Decoration.VEGETAL_DECORATION
+			HolderSet.direct(biomes.getOrThrow(Biomes.CHERRY_GROVE)),
+			HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.BIRCH_CHERRY_GROVE)),
+			GenerationStep.Decoration.VEGETAL_DECORATION
 		));
 
 		context.register(LUSH_CAVE_MUD_PATCH, new AddFeaturesBiomeModifier(
-				HolderSet.direct(biomes.getOrThrow(Biomes.LUSH_CAVES)),
-				HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.LUSH_CAVE_MUD_PATCH)),
-				GenerationStep.Decoration.VEGETAL_DECORATION
+			HolderSet.direct(biomes.getOrThrow(Biomes.LUSH_CAVES)),
+			HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.LUSH_CAVE_MUD_PATCH)),
+			GenerationStep.Decoration.VEGETAL_DECORATION
 		));
 
 		context.register(LUSH_CAVE_LOAM_ORE, new AddFeaturesBiomeModifier(
-				HolderSet.direct(biomes.getOrThrow(Biomes.LUSH_CAVES)),
-				HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.LUSH_CAVE_LOAM_ORE)),
-				GenerationStep.Decoration.VEGETAL_DECORATION
+			HolderSet.direct(biomes.getOrThrow(Biomes.LUSH_CAVES)),
+			HolderSet.direct(placedFeatures.getOrThrow(NWFeatures.NWPlacedFeatures.LUSH_CAVE_LOAM_ORE)),
+			GenerationStep.Decoration.VEGETAL_DECORATION
 		));
 	}
 
 	private static ResourceKey<BiomeModifier> registerKey(String name) {
-		return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS,  NewWorld.id(name));
+		return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, NewWorld.id(name));
 	}
 }

@@ -55,7 +55,7 @@ public class NWItemTagsProvider extends ItemTagsProvider {
 		this.tag(ItemTags.HANGING_SIGNS).add(NWBlocks.FIR_HANGING_SIGNS.getFirst().asItem());
 		this.tag(NWItemTags.MATTOCK_PIECES).add(NWItems.MATTOCK_CRAFTING_TEMPLATE_HEAD.get(), NWItems.MATTOCK_CRAFTING_TEMPLATE_SHAFT.get());
 		this.tag(NWItemTags.TOMBSTONE_MATERIALS).add(NWItems.OMINOUS_TOME.get(), NWBlocks.TOMBSTONE.get().asItem());
-		
+
 		this.tag(CommonTags.WOODEN_CABINET).addOptional(NWBlocks.FIR_CABINET.getId());
 
 		this.tag(CommonTags.STRIPPED_LOGS_ITEM).add(NWBlocks.STRIPPED_FIR_LOG.get().asItem());

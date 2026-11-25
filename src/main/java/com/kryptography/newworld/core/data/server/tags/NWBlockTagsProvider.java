@@ -24,27 +24,27 @@ public class NWBlockTagsProvider extends BlockTagsProvider {
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
 		this.tag(BlockTags.MINEABLE_WITH_AXE).add(
-				NWBlocks.FIR_PLANKS.get(),
-				NWBlocks.FIR_BUTTON.get(),
-				NWBlocks.FIR_DOOR.get(),
-				NWBlocks.FIR_TRAPDOOR.get(),
-				NWBlocks.FIR_FENCE.get(),
-				NWBlocks.FIR_SLAB.get(),
-				NWBlocks.FIR_STAIRS.get(),
-				NWBlocks.FIR_PRESSURE_PLATE.get(),
-				NWBlocks.FIR_FENCE_GATE.get(),
-				NWBlocks.FIR_SIGNS.getFirst().get(),
-				NWBlocks.FIR_SIGNS.getSecond().get(),
-				NWBlocks.FIR_HANGING_SIGNS.getFirst().get(),
-				NWBlocks.FIR_HANGING_SIGNS.getSecond().get()
+			NWBlocks.FIR_PLANKS.get(),
+			NWBlocks.FIR_BUTTON.get(),
+			NWBlocks.FIR_DOOR.get(),
+			NWBlocks.FIR_TRAPDOOR.get(),
+			NWBlocks.FIR_FENCE.get(),
+			NWBlocks.FIR_SLAB.get(),
+			NWBlocks.FIR_STAIRS.get(),
+			NWBlocks.FIR_PRESSURE_PLATE.get(),
+			NWBlocks.FIR_FENCE_GATE.get(),
+			NWBlocks.FIR_SIGNS.getFirst().get(),
+			NWBlocks.FIR_SIGNS.getSecond().get(),
+			NWBlocks.FIR_HANGING_SIGNS.getFirst().get(),
+			NWBlocks.FIR_HANGING_SIGNS.getSecond().get()
 		).addTag(
-				NWBlockTags.FIR_LOGS
+			NWBlockTags.FIR_LOGS
 		).addOptional(
-				NWBlocks.FIR_CABINET.getId()
+			NWBlocks.FIR_CABINET.getId()
 		).addOptional(
-				NWBlocks.TRIMMED_FIR_PLANKS.getId()
+			NWBlocks.TRIMMED_FIR_PLANKS.getId()
 		).addOptional(
-				NWBlocks.FIR_BOOKSHELF.getId()
+			NWBlocks.FIR_BOOKSHELF.getId()
 		);
 		this.tag(BlockTags.LOGS_THAT_BURN).addTag(NWBlockTags.FIR_LOGS);
 		this.tag(BlockTags.SAPLINGS).add(NWBlocks.FIR_SAPLING.get());
@@ -67,25 +67,25 @@ public class NWBlockTagsProvider extends BlockTagsProvider {
 
 
 		this.tag(NWBlockTags.FIR_LOGS).add(
-				NWBlocks.FIR_LOG.get(),
-				NWBlocks.STRIPPED_FIR_LOG.get(),
-				NWBlocks.FIR_WOOD.get(),
-				NWBlocks.STRIPPED_FIR_WOOD.get(),
-				NWBlocks.STRIPPED_FIR_WOOD.get()
+			NWBlocks.FIR_LOG.get(),
+			NWBlocks.STRIPPED_FIR_LOG.get(),
+			NWBlocks.FIR_WOOD.get(),
+			NWBlocks.STRIPPED_FIR_WOOD.get(),
+			NWBlocks.STRIPPED_FIR_WOOD.get()
 		);
 
 		this.tag(BlockTags.FLOWER_POTS).add(
-		  NWBlocks.POTTED_POINTED_DRIPSTONE.get(),
-		  NWBlocks.POTTED_FIR_SAPLING.get()
+			NWBlocks.POTTED_POINTED_DRIPSTONE.get(),
+			NWBlocks.POTTED_FIR_SAPLING.get()
 		);
 
 		this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-				NWBlocks.TOMBSTONE.get(),
-				NWBlocks.LOAM_BRICKS.get(), NWBlocks.LOAM_BRICK_STAIRS.get(), NWBlocks.LOAM_BRICK_SLAB.get(), NWBlocks.LOAM_BRICK_WALL.get(),
-				NWBlocks.LOAM_TILES.get(), NWBlocks.LOAM_TILE_STAIRS.get(), NWBlocks.LOAM_TILE_SLAB.get(), NWBlocks.LOAM_TILE_WALL.get()
+			NWBlocks.TOMBSTONE.get(),
+			NWBlocks.LOAM_BRICKS.get(), NWBlocks.LOAM_BRICK_STAIRS.get(), NWBlocks.LOAM_BRICK_SLAB.get(), NWBlocks.LOAM_BRICK_WALL.get(),
+			NWBlocks.LOAM_TILES.get(), NWBlocks.LOAM_TILE_STAIRS.get(), NWBlocks.LOAM_TILE_SLAB.get(), NWBlocks.LOAM_TILE_WALL.get()
 		);
 		this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
-				NWBlocks.LOAM.get(), NWBlocks.LOAM_STAIRS.get(), NWBlocks.LOAM_SLAB.get(), NWBlocks.LOAM_WALL.get()
+			NWBlocks.LOAM.get(), NWBlocks.LOAM_STAIRS.get(), NWBlocks.LOAM_SLAB.get(), NWBlocks.LOAM_WALL.get()
 		);
 
 		this.tag(BlockTags.MINEABLE_WITH_HOE).add(NWBlocks.FIR_LEAVES.get());
@@ -93,55 +93,55 @@ public class NWBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlockTags.BASE_STONE_OVERWORLD).add(NWBlocks.LOAM.get());
 
 		this.tag(BlockTags.STAIRS).add(
-				NWBlocks.LOAM_STAIRS.get(),
-				NWBlocks.LOAM_BRICK_STAIRS.get(),
-				NWBlocks.LOAM_TILE_STAIRS.get()
+			NWBlocks.LOAM_STAIRS.get(),
+			NWBlocks.LOAM_BRICK_STAIRS.get(),
+			NWBlocks.LOAM_TILE_STAIRS.get()
 		);
 		this.tag(BlockTags.SLABS).add(
-				NWBlocks.LOAM_SLAB.get(),
-				NWBlocks.LOAM_BRICK_SLAB.get(),
-				NWBlocks.LOAM_TILE_SLAB.get()
+			NWBlocks.LOAM_SLAB.get(),
+			NWBlocks.LOAM_BRICK_SLAB.get(),
+			NWBlocks.LOAM_TILE_SLAB.get()
 		);
 		this.tag(BlockTags.WALLS).add(
-		  NWBlocks.LOAM_WALL.get(),
-		  NWBlocks.LOAM_BRICK_WALL.get(),
-		  NWBlocks.LOAM_TILE_WALL.get()
+			NWBlocks.LOAM_WALL.get(),
+			NWBlocks.LOAM_BRICK_WALL.get(),
+			NWBlocks.LOAM_TILE_WALL.get()
 		);
 
 		this.tag(BlockTags.REPLACEABLE).add(NWBlocks.MOSS_SPROUTS.get());
 
 		this.tag(NWBlockTags.MINEABLE_ANCIENT_MATTOCK).addTags(
-				BlockTags.MINEABLE_WITH_AXE,
-				BlockTags.MINEABLE_WITH_PICKAXE,
-				BlockTags.MINEABLE_WITH_SHOVEL,
-				BlockTags.MINEABLE_WITH_HOE
+			BlockTags.MINEABLE_WITH_AXE,
+			BlockTags.MINEABLE_WITH_PICKAXE,
+			BlockTags.MINEABLE_WITH_SHOVEL,
+			BlockTags.MINEABLE_WITH_HOE
 		);
 
 		this.tag(NWBlockTags.SMALL_BUSH_PLANTABLE).addTags(
-				BlockTags.DIRT,
-				BlockTags.LUSH_GROUND_REPLACEABLE
+			BlockTags.DIRT,
+			BlockTags.LUSH_GROUND_REPLACEABLE
 		).add(
-				Blocks.MUD,
-				Blocks.CLAY
+			Blocks.MUD,
+			Blocks.CLAY
 		);
 
 		this.tag(NWBlockTags.TOMBSTONE_REPLACEABLE)
-				.addTags(
-						BlockTags.CORAL_PLANTS,
-						BlockTags.SMALL_FLOWERS,
-						BlockTags.LEAVES,
-						BlockTags.FIRE,
-						BlockTags.CROPS
-				).add(
-						Blocks.SHORT_GRASS,
-						Blocks.TALL_GRASS,
-						Blocks.WATER,
-						Blocks.SEAGRASS,
-						Blocks.TALL_SEAGRASS,
-						Blocks.CRIMSON_ROOTS,
-						Blocks.WARPED_ROOTS,
-						Blocks.HANGING_ROOTS
-				);
+			.addTags(
+				BlockTags.CORAL_PLANTS,
+				BlockTags.SMALL_FLOWERS,
+				BlockTags.LEAVES,
+				BlockTags.FIRE,
+				BlockTags.CROPS
+			).add(
+				Blocks.SHORT_GRASS,
+				Blocks.TALL_GRASS,
+				Blocks.WATER,
+				Blocks.SEAGRASS,
+				Blocks.TALL_SEAGRASS,
+				Blocks.CRIMSON_ROOTS,
+				Blocks.WARPED_ROOTS,
+				Blocks.HANGING_ROOTS
+			);
 
 		this.tag(CommonTags.STRIPPED_LOGS).add(NWBlocks.STRIPPED_FIR_LOG.get());
 		this.tag(CommonTags.STRIPPED_WOODS).add(NWBlocks.STRIPPED_FIR_WOOD.get());

@@ -32,8 +32,8 @@ public class FDIntegration {
 
 	public static void addBlockEntities(BlockEntityTypeAddBlocksEvent event) {
 		event.modify(
-				ModBlockEntityTypes.CABINET.get(),
-				NWBlocks.FIR_CABINET.get()
+			ModBlockEntityTypes.CABINET.get(),
+			NWBlocks.FIR_CABINET.get()
 		);
 	}
 
@@ -47,14 +47,14 @@ public class FDIntegration {
 		stripLogForBark(recipeOutput, FIR_LOG, STRIPPED_FIR_LOG);
 		stripLogForBark(recipeOutput, FIR_WOOD, STRIPPED_FIR_WOOD);
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, NWBlocks.FIR_CABINET)
-				.pattern("___")
-				.pattern("D D")
-				.pattern("___")
-				.define('_', FIR_SLAB)
-				.define('D', FIR_TRAPDOOR)
-				.unlockedBy("has_fir_trapdoor", InventoryChangeTrigger.TriggerInstance.hasItems(FIR_TRAPDOOR))
-				.group("fd_cabinet")
-				.save(recipeOutput);
+			.pattern("___")
+			.pattern("D D")
+			.pattern("___")
+			.define('_', FIR_SLAB)
+			.define('D', FIR_TRAPDOOR)
+			.unlockedBy("has_fir_trapdoor", InventoryChangeTrigger.TriggerInstance.hasItems(FIR_TRAPDOOR))
+			.group("fd_cabinet")
+			.save(recipeOutput);
 	}
 
 
@@ -62,6 +62,7 @@ public class FDIntegration {
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(furniture), AXES, plank, 1, 0.75F)
 			.save(output, salvagingRecipe("fir_furniture"));
 	}
+
 	private static ResourceLocation salvagingRecipe(String name) {
 		return ResourceLocation.fromNamespaceAndPath(NewWorld.MOD_ID, "salvaging/" + name);
 	}

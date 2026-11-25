@@ -51,7 +51,7 @@ public class NWItemModelProvider extends ItemModelProvider {
 
 		//BLOCKBOX
 		Set<Item> items = BuiltInRegistries.ITEM.stream().filter(i -> NewWorld.MOD_ID.equals(BuiltInRegistries.ITEM.getKey(i).getNamespace()))
-				.collect(Collectors.toSet());
+			.collect(Collectors.toSet());
 		palisadeModel(NWBlocks.FIR_PALISADE.asItem(), items);
 		palisadeModel(NWBlocks.SPIKED_FIR_PALISADE.asItem(), items);
 		palisadeModel(NWBlocks.STRIPPED_FIR_PALISADE.asItem(), items);
@@ -60,26 +60,26 @@ public class NWItemModelProvider extends ItemModelProvider {
 
 	public void buttonItem(DeferredBlock<?> block, DeferredBlock<Block> baseBlock) {
 		this.withExistingParent(block.getId().getPath(), mcLoc("block/button_inventory"))
-				.texture("texture",  NewWorld.id(
-						"block/" + baseBlock.getId().getPath()));
+			.texture("texture", NewWorld.id(
+				"block/" + baseBlock.getId().getPath()));
 	}
 
 	public void fenceItem(DeferredBlock<?> block, DeferredBlock<Block> baseBlock) {
 		this.withExistingParent(block.getId().getPath(), mcLoc("block/fence_inventory"))
-				.texture("texture",  NewWorld.id(
-						"block/" + baseBlock.getId().getPath()));
+			.texture("texture", NewWorld.id(
+				"block/" + baseBlock.getId().getPath()));
 	}
 
 	public void wallItem(DeferredBlock<?> block, DeferredBlock<Block> baseBlock) {
 		this.withExistingParent(block.getId().getPath(), mcLoc("block/wall_inventory"))
-				.texture("wall",  NewWorld.id(
-						"block/" + baseBlock.getId().getPath()));
+			.texture("wall", NewWorld.id(
+				"block/" + baseBlock.getId().getPath()));
 	}
 
 	private ItemModelBuilder handheldItem(DeferredItem<?> item) {
 		return withExistingParent(item.getId().getPath(),
-				ResourceLocation.parse("item/handheld")).texture("layer0",
-				NewWorld.id("item/" + item.getId().getPath()));
+			ResourceLocation.parse("item/handheld")).texture("layer0",
+			NewWorld.id("item/" + item.getId().getPath()));
 	}
 
 	private ItemModelBuilder buildItem(String name, String parent, int emissivity, ResourceLocation... layers) {
@@ -87,7 +87,8 @@ public class NWItemModelProvider extends ItemModelProvider {
 		for (int i = 0; i < layers.length; i++) {
 			builder = builder.texture("layer" + i, layers[i]);
 		}
-		if (emissivity > 0) builder = builder.customLoader(ItemLayerModelBuilder::begin).emissive(emissivity, emissivity, 0).renderType("minecraft:translucent", 0).end();
+		if (emissivity > 0)
+			builder = builder.customLoader(ItemLayerModelBuilder::begin).emissive(emissivity, emissivity, 0).renderType("minecraft:translucent", 0).end();
 		return builder;
 	}
 

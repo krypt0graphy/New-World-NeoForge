@@ -14,8 +14,7 @@ public class NWBiomes {
 
 	public static final ResourceKey<Biome> WOODED_MEADOW = registerKey("wooded_meadow");
 
-	public static ResourceKey<Biome> registerKey(String name)
-	{
+	public static ResourceKey<Biome> registerKey(String name) {
 		return ResourceKey.create(Registries.BIOME, NewWorld.id(name));
 	}
 
@@ -25,8 +24,7 @@ public class NWBiomes {
 		register(context, WOODED_MEADOW, NWOverworldBiomeCreator.createWoodedMeadow(placedFeatureGetter, carverGetter));
 	}
 
-	private static void register(BootstrapContext<Biome> context, ResourceKey<Biome> key, Biome biome)
-	{
+	private static void register(BootstrapContext<Biome> context, ResourceKey<Biome> key, Biome biome) {
 		context.register(key, biome);
 	}
 

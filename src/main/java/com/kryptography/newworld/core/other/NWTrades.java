@@ -19,9 +19,9 @@ public class NWTrades {
 	public static void onWandererTrades(WandererTradesEvent event) {
 		List<VillagerTrades.ItemListing> commonTrades = event.getGenericTrades();
 		commonTrades.add((pTrader, pRandom) -> new MerchantOffer(
-				new ItemCost(Items.EMERALD, 5),
-				new ItemStack(NWBlocks.FIR_SAPLING.asItem(), 1),
-				8, 1, 1));
+			new ItemCost(Items.EMERALD, 5),
+			new ItemStack(NWBlocks.FIR_SAPLING.asItem(), 1),
+			8, 1, 1));
 	}
 
 }

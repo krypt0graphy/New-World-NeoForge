@@ -69,15 +69,17 @@ public class NewWorld {
 	}
 
 	private void addPackFinders(AddPackFindersEvent event) {
-		if (event.getPackType() == PackType.CLIENT_RESOURCES) {
-			event.addPackFinders(
-				id("resourcepacks/nml_fir_bookshelf"),
-				PackType.CLIENT_RESOURCES,
-				Component.literal("NML Fir Bookshelf"),
-				PackSource.BUILT_IN,
-				Mods.NOMANSLAND.isLoaded() && !Mods.WOODWORKS.isLoaded(),
-				Pack.Position.TOP);
+		if (event.getPackType() != PackType.CLIENT_RESOURCES || !Mods.NOMANSLAND.isLoaded()) {
+			return;
 		}
+
+		event.addPackFinders(
+			id("resourcepacks/nml_fir_bookshelf"),
+			PackType.CLIENT_RESOURCES,
+			Component.literal("NML Fir Bookshelf"),
+			PackSource.BUILT_IN,
+			!Mods.WOODWORKS.isLoaded(),
+			Pack.Position.TOP);
 	}
 
 	private void dataSetup(GatherDataEvent event) {

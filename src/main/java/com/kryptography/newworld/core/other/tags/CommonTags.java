@@ -7,7 +7,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-public class  CommonTags {
+public class CommonTags {
 
 	public static final TagKey<Item> WOODEN_CABINET = fdItemTag("cabinets/wooden");
 	public static final TagKey<Item> STRIPPED_LOGS_ITEM = commonItemTag("stripped_logs");
@@ -28,24 +28,31 @@ public class  CommonTags {
 	private static TagKey<Item> fdItemTag(String path) {
 		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("farmersdelight", path));
 	}
+
 	private static TagKey<Block> fdBlockTag(String path) {
 		return BlockTags.create(ResourceLocation.fromNamespaceAndPath("farmersdelight", path));
 	}
+
 	private static TagKey<Item> bbItemTag(String path) {
 		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("blockbox", path));
 	}
+
 	private static TagKey<Block> bbBlockTag(String path) {
 		return BlockTags.create(ResourceLocation.fromNamespaceAndPath("blockbox", path));
 	}
+
 	private static TagKey<Item> nmlItemTag(String path) {
 		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("nomansland", path));
 	}
+
 	private static TagKey<Block> nmlBlockTag(String path) {
 		return BlockTags.create(ResourceLocation.fromNamespaceAndPath("nomansland", path));
 	}
+
 	private static TagKey<Item> commonItemTag(String path) {
 		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
 	}
+
 	private static TagKey<Block> commonBlockTag(String path) {
 		return BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
 	}

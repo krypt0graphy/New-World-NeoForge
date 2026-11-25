@@ -21,17 +21,17 @@ public class NWBiomeTagsProvider extends BiomeTagsProvider {
 	@Override
 	protected void addTags(HolderLookup.Provider pProvider) {
 		this.tag(NWBiomeTags.HAS_BURIED_BUNKER)
-				.add(Biomes.PLAINS, Biomes.MEADOW);
+			.add(Biomes.PLAINS, Biomes.MEADOW);
 		this.tag(BiomeTags.IS_MOUNTAIN)
-				.add(NWBiomes.WOODED_MEADOW);
+			.add(NWBiomes.WOODED_MEADOW);
 		this.tag(BiomeTags.HAS_VILLAGE_TAIGA)
-				.add(NWBiomes.WOODED_MEADOW);
+			.add(NWBiomes.WOODED_MEADOW);
 		this.tag(BiomeTags.HAS_MINESHAFT)
-				.add(NWBiomes.WOODED_MEADOW);
+			.add(NWBiomes.WOODED_MEADOW);
 		this.tag(BiomeTags.HAS_TRAIL_RUINS)
-				.add(NWBiomes.WOODED_MEADOW);
+			.add(NWBiomes.WOODED_MEADOW);
 		this.tag(BiomeTags.IS_OVERWORLD)
-				.add(NWBiomes.WOODED_MEADOW);
+			.add(NWBiomes.WOODED_MEADOW);
 	}
 }
 

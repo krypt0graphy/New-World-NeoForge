@@ -29,13 +29,13 @@ public class NWAdvancementProvider implements AdvancementGenerator {
 	@Override
 	public void generate(Provider provider, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
 		AdvancementHolder collectTemplateFragment = createAdvancement("collect_template_fragment", "adventure", ResourceLocation.withDefaultNamespace("adventure/salvage_sherd"), NWItems.MATTOCK_CRAFTING_TEMPLATE_HEAD.get(), AdvancementType.TASK, true, true, true)
-				.addCriterion("mattock_template", InventoryChangeTrigger.TriggerInstance.hasItems(
-						ItemPredicate.Builder.item().of(NWItems.MATTOCK_CRAFTING_TEMPLATE_HEAD.get(), NWItems.MATTOCK_CRAFTING_TEMPLATE_SHAFT.get())))
-				.save(consumer, NewWorld.MOD_ID + ":adventure/collect_template_fragment");
+			.addCriterion("mattock_template", InventoryChangeTrigger.TriggerInstance.hasItems(
+				ItemPredicate.Builder.item().of(NWItems.MATTOCK_CRAFTING_TEMPLATE_HEAD.get(), NWItems.MATTOCK_CRAFTING_TEMPLATE_SHAFT.get())))
+			.save(consumer, NewWorld.MOD_ID + ":adventure/collect_template_fragment");
 
 		createAdvancement("collect_ancient_mattock", "adventure", collectTemplateFragment, NWItems.ANCIENT_MATTOCK.get(), AdvancementType.TASK, true, true, true)
-				.addCriterion("ancient_mattock", InventoryChangeTrigger.TriggerInstance.hasItems(NWItems.ANCIENT_MATTOCK.get()))
-				.save(consumer, NewWorld.MOD_ID + ":adventure/collect_ancient_mattock");
+			.addCriterion("ancient_mattock", InventoryChangeTrigger.TriggerInstance.hasItems(NWItems.ANCIENT_MATTOCK.get()))
+			.save(consumer, NewWorld.MOD_ID + ":adventure/collect_ancient_mattock");
 	}
 
 	private static Advancement.Builder createAdvancement(String name, String category, ResourceLocation parent, ItemLike icon, AdvancementType frame, boolean showToast, boolean announceToChat, boolean hidden) {
@@ -44,8 +44,8 @@ public class NWAdvancementProvider implements AdvancementGenerator {
 
 	private static Advancement.Builder createAdvancement(String name, String category, AdvancementHolder parent, ItemLike icon, AdvancementType frame, boolean showToast, boolean announceToChat, boolean hidden) {
 		return Advancement.Builder.advancement().parent(parent).display(icon,
-				Component.translatable("advancements." + category + "." + name + ".title"),
-				Component.translatable("advancements." + category + "." + name + ".description"),
-				null, frame, showToast, announceToChat, hidden);
+			Component.translatable("advancements." + category + "." + name + ".title"),
+			Component.translatable("advancements." + category + "." + name + ".description"),
+			null, frame, showToast, announceToChat, hidden);
 	}
 }

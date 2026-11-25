@@ -8,8 +8,8 @@ import java.util.Optional;
 public class FirTreeGrower {
 
 	public static final TreeGrower FIR = new TreeGrower(
-			"fir",
-			Optional.empty(),
-			Optional.of(NWFeatures.NWConfiguredFeatures.FIR),
-			Optional.of(NWFeatures.NWConfiguredFeatures.FIR_BEES_002));
+		"fir",
+		Optional.empty(),
+		Optional.of(NWFeatures.NWConfiguredFeatures.FIR),
+		Optional.of(NWFeatures.NWConfiguredFeatures.FIR_BEES_002));
 }

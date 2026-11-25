@@ -6,8 +6,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 
-public class NWPaintingVariants
-{
+public class NWPaintingVariants {
 	public static final ResourceKey<PaintingVariant> PROVIDENCE = create("providence");
 
 	public static void bootstrap(BootstrapContext<PaintingVariant> context) {

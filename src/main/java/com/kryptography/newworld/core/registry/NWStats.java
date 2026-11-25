@@ -1,7 +1,6 @@
 package com.kryptography.newworld.core.registry;
 
 import com.kryptography.newworld.core.NewWorld;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.stats.StatFormatter;
@@ -9,7 +8,6 @@ import net.minecraft.stats.Stats;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.ApiStatus;
-
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +17,7 @@ public class NWStats {
 
 	private static final Map<ResourceLocation, StatFormatter> FORMATTERS = new HashMap<>();
 	public static final DeferredHolder<ResourceLocation, ResourceLocation> TOMBSTONE_ACTIVATION = register("tombstone_activation");
+
 	private static DeferredHolder<ResourceLocation, ResourceLocation> register(String name, StatFormatter formatter) {
 		ResourceLocation resourceLocation = NewWorld.id(name);
 		DeferredHolder<ResourceLocation, ResourceLocation> holder = STATS.register(name, () -> resourceLocation);
@@ -30,7 +29,8 @@ public class NWStats {
 		return register(name, StatFormatter.DEFAULT);
 	}
 
-	public static void init() {}
+	public static void init() {
+	}
 
 	@ApiStatus.Internal
 	public static void registerFormatter() {

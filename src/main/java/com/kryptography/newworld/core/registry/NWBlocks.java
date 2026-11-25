@@ -37,7 +37,6 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.function.Predicate;
@@ -71,12 +70,11 @@ public class NWBlocks {
 	public static final DeferredBlock<FlowerPotBlock> POTTED_FIR_SAPLING = BLOCKS.createBlockNoItem("potted_fir_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, FIR_SAPLING, PropertyUtil.flowerPot()));
 
 	public static final Pair<DeferredBlock<BlueprintStandingSignBlock>, DeferredBlock<BlueprintWallSignBlock>> FIR_SIGNS =
-			BLOCKS.createSignBlock("fir", FIR_WOOD_TYPE, NWProperties.FIR.sign());
+		BLOCKS.createSignBlock("fir", FIR_WOOD_TYPE, NWProperties.FIR.sign());
 
 
 	public static final Pair<DeferredBlock<BlueprintCeilingHangingSignBlock>, DeferredBlock<BlueprintWallHangingSignBlock>> FIR_HANGING_SIGNS =
-			BLOCKS.createHangingSignBlock("fir", FIR_WOOD_TYPE, NWProperties.FIR.hangingSign());
-
+		BLOCKS.createHangingSignBlock("fir", FIR_WOOD_TYPE, NWProperties.FIR.hangingSign());
 
 
 	public static final DeferredBlock<Block> LOAM = BLOCKS.createBlock("loam", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).strength(1.2F, 3f).sound(NWSoundTypes.LOAM)));
@@ -124,53 +122,51 @@ public class NWBlocks {
 
 	public static void setupTabEditors() {
 		CreativeModeTabContentsPopulator.mod(NewWorld.MOD_ID)
-				.tab(BUILDING_BLOCKS)
-				.addItemsBefore(of(Blocks.BIRCH_LOG), FIR_LOG, FIR_WOOD, STRIPPED_FIR_LOG, STRIPPED_FIR_WOOD, FIR_PLANKS, FIR_BOARDS, FIR_STAIRS, FIR_SLAB, FIR_FENCE, FIR_FENCE_GATE, FIR_DOOR, FIR_TRAPDOOR, FIR_PRESSURE_PLATE, FIR_BUTTON)
-				.addItemsAfter(modLoaded(FIR_SLAB, "nomansland"), FIR_BOOKSHELF, TRIMMED_FIR_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BIRCH_LOG, "blockbox"), FIR_PALISADE, SPIKED_FIR_PALISADE, STRIPPED_FIR_PALISADE, STRIPPED_SPIKED_FIR_PALISADE)
-				.addItemsAfter(modLoaded(FIR_SLAB, "farmersdelight"), FIR_CABINET)
-				.addItemsAfter(of(Blocks.MUD_BRICK_WALL), LOAM, LOAM_STAIRS, LOAM_SLAB, LOAM_WALL, LOAM_BRICKS, LOAM_BRICK_STAIRS, LOAM_BRICK_SLAB, LOAM_BRICK_WALL, LOAM_TILES, LOAM_TILE_STAIRS, LOAM_TILE_SLAB, LOAM_TILE_WALL)
-				.tab(NATURAL_BLOCKS)
-				.addItemsBefore(of(Blocks.BIRCH_LOG), FIR_LOG)
-				.addItemsBefore(of(Blocks.BIRCH_LEAVES), FIR_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.BIRCH_LEAVES, "woodworks"), FIR_LEAF_PILE)
-				.addItemsBefore(of(Blocks.BIRCH_SAPLING), FIR_SAPLING)
-				.addItemsAfter(of(Blocks.SHORT_GRASS), MOSS_SPROUTS)
-				.addItemsAfter(of(Blocks.MUD), LOAM)
-				.tab(FUNCTIONAL_BLOCKS)
-				.addItemsBefore(of(Items.BIRCH_SIGN), FIR_SIGNS.getFirst(), FIR_HANGING_SIGNS.getFirst())
-				.addItemsBefore(modLoaded(Items.RESPAWN_ANCHOR, "blockbox"), FIR_SEAT)
-				.addItemsAfter(of(Items.RESPAWN_ANCHOR), TOMBSTONE)
-				.tab(TOOLS_AND_UTILITIES)
-				.addItemsBefore(of(Items.BIRCH_BOAT), NWItems.FIR_BOAT.getFirst(), NWItems.FIR_BOAT.getSecond())
-				.addItemsBefore(modLoaded(Items.BIRCH_BOAT, "boatload"), NWItems.FIR_FURNACE_BOAT, NWItems.LARGE_FIR_BOAT)
-				.addItemsAfter(of(Items.NETHERITE_HOE), NWItems.ANCIENT_MATTOCK)
-				.tab(INGREDIENTS)
-				.addItemsAfter(of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), NWItems.MATTOCK_CRAFTING_TEMPLATE, NWItems.MATTOCK_CRAFTING_TEMPLATE_HEAD, NWItems.MATTOCK_CRAFTING_TEMPLATE_SHAFT, NWItems.OMINOUS_TOME);
+			.tab(BUILDING_BLOCKS)
+			.addItemsBefore(of(Blocks.BIRCH_LOG),
+				FIR_LOG, FIR_WOOD, STRIPPED_FIR_LOG, STRIPPED_FIR_WOOD,
+				FIR_PLANKS, FIR_STAIRS, FIR_SLAB, FIR_FENCE, FIR_FENCE_GATE,
+				FIR_DOOR, FIR_TRAPDOOR, FIR_PRESSURE_PLATE, FIR_BUTTON)
+			.addItemsAfter(modLoaded(FIR_PLANKS, Mods.WOODWORKS), FIR_BOARDS)
+			.addItemsAfter(modLoaded(FIR_SLAB, Mods.NOMANSLAND), FIR_BOOKSHELF, TRIMMED_FIR_PLANKS)
+			.addItemsBefore(modLoaded(Blocks.BIRCH_LOG, Mods.BLOCKBOX),
+				FIR_PALISADE, SPIKED_FIR_PALISADE, STRIPPED_FIR_PALISADE, STRIPPED_SPIKED_FIR_PALISADE)
+			.addItemsAfter(modLoaded(FIR_SLAB, Mods.FARMERSDELIGHT), FIR_CABINET)
+			.addItemsAfter(of(Blocks.MUD_BRICK_WALL),
+				LOAM, LOAM_STAIRS, LOAM_SLAB, LOAM_WALL,
+				LOAM_BRICKS, LOAM_BRICK_STAIRS, LOAM_BRICK_SLAB, LOAM_BRICK_WALL,
+				LOAM_TILES, LOAM_TILE_STAIRS, LOAM_TILE_SLAB, LOAM_TILE_WALL)
+			.tab(NATURAL_BLOCKS)
+			.addItemsBefore(of(Blocks.BIRCH_LOG), FIR_LOG)
+			.addItemsBefore(of(Blocks.BIRCH_LEAVES), FIR_LEAVES)
+			.addItemsBefore(modLoaded(Blocks.BIRCH_LEAVES, Mods.WOODWORKS), FIR_LEAF_PILE)
+			.addItemsBefore(of(Blocks.BIRCH_SAPLING), FIR_SAPLING)
+			.addItemsAfter(of(Blocks.SHORT_GRASS), MOSS_SPROUTS)
+			.addItemsAfter(of(Blocks.MUD), LOAM)
+			.tab(FUNCTIONAL_BLOCKS)
+			.addItemsBefore(of(Items.BIRCH_SIGN), FIR_SIGNS.getFirst(), FIR_HANGING_SIGNS.getFirst())
+			.addItemsBefore(modLoaded(Items.RESPAWN_ANCHOR, Mods.BLOCKBOX), FIR_SEAT)
+			.addItemsAfter(of(Items.RESPAWN_ANCHOR), TOMBSTONE)
+			.tab(TOOLS_AND_UTILITIES)
+			.addItemsBefore(of(Items.BIRCH_BOAT), NWItems.FIR_BOAT.getFirst(), NWItems.FIR_BOAT.getSecond())
+			.addItemsBefore(modLoaded(Items.BIRCH_BOAT, Mods.BOATLOAD), NWItems.FIR_FURNACE_BOAT, NWItems.LARGE_FIR_BOAT)
+			.addItemsAfter(of(Items.NETHERITE_HOE), NWItems.ANCIENT_MATTOCK)
+			.tab(INGREDIENTS)
+			.addItemsAfter(of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), NWItems.MATTOCK_CRAFTING_TEMPLATE, NWItems.MATTOCK_CRAFTING_TEMPLATE_HEAD, NWItems.MATTOCK_CRAFTING_TEMPLATE_SHAFT, NWItems.OMINOUS_TOME);
 
 		CreativeModeTabContentsPopulator.mod("woodworks_1")
-				.tab(FUNCTIONAL_BLOCKS)
-				.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_ladder")), FIR_LADDER)
-				.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_bookshelf")), FIR_BOOKSHELF)
-				.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_beehive")), FIR_BEEHIVE)
-				.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_bookshelf")), CHISELED_FIR_BOOKSHELF)
-				.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_chest")), FIR_CHEST)
-				.tab(REDSTONE_BLOCKS)
-				.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "trapped_birch_chest")), TRAPPED_FIR_CHEST);
+			.tab(FUNCTIONAL_BLOCKS)
+			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_ladder")), FIR_LADDER)
+			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_bookshelf")), FIR_BOOKSHELF)
+			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_beehive")), FIR_BEEHIVE)
+			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_bookshelf")), CHISELED_FIR_BOOKSHELF)
+			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_chest")), FIR_CHEST)
+			.tab(REDSTONE_BLOCKS)
+			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "trapped_birch_chest")), TRAPPED_FIR_CHEST);
 	}
 
-	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {
-		return stack -> of(item).test(stack) && BlockSubRegistryHelper.areModsLoaded(modids);
-	}
-
-	public static Predicate<ItemStack> modLoadedAny(ItemLike item, String... modids) {
-		return stack -> {
-			if (!of(item).test(stack)) return false;
-			for (String modid : modids) {
-				if (ModList.get().isLoaded(modid)) return true;
-			}
-			return false;
-		};
+	private static Predicate<ItemStack> modLoaded(ItemLike item, Mods mod) {
+		return stack -> mod.isLoaded() && stack.is(item.asItem());
 	}
 
 	public static Predicate<ItemStack> ofID(ResourceLocation location) {

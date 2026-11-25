@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 
 public class AncientMattockItem extends DiggerItem {
 	public static final Set<ItemAbility> DEFAULT_MATTOCK_ABILITIES = Stream.of(
-			ItemAbilities.AXE_DIG, ItemAbilities.SHOVEL_DIG, ItemAbilities.HOE_DIG, ItemAbilities.PICKAXE_DIG
+		ItemAbilities.AXE_DIG, ItemAbilities.SHOVEL_DIG, ItemAbilities.HOE_DIG, ItemAbilities.PICKAXE_DIG
 	).collect(Collectors.toCollection(Sets::newIdentityHashSet));
 
 	public AncientMattockItem(Tier pTier, Properties pProperties) {

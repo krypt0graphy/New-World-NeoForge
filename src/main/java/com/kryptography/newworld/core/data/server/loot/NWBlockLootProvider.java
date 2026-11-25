@@ -26,7 +26,7 @@ public class NWBlockLootProvider extends BlockLootSubProvider {
 		super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
 	}
 
-	public final float[] FIR_LEAVES_SAPLING_CHANCES = new float[]{1/16F, 1/12F, 1/10F, 1/6F };
+	public final float[] FIR_LEAVES_SAPLING_CHANCES = new float[]{1 / 16F, 1 / 12F, 1 / 10F, 1 / 6F};
 
 	@Override
 	protected void generate() {
@@ -116,7 +116,7 @@ public class NWBlockLootProvider extends BlockLootSubProvider {
 			this.dropSelf(family.get(Variant.CHISELED));
 		}
 	}
-	
+
 	@Override
 	protected Iterable<Block> getKnownBlocks() {
 		return BuiltInRegistries.BLOCK.stream().filter(block -> NewWorld.MOD_ID.equals(BuiltInRegistries.BLOCK.getKey(block).getNamespace())).collect(Collectors.toList());

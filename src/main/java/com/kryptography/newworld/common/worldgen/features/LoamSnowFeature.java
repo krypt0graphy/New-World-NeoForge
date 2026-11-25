@@ -41,15 +41,15 @@ public class LoamSnowFeature extends Feature<NoneFeatureConfiguration> {
 	}
 
 	private boolean shouldPlaceSnow(RandomSource random, BlockPos pos, WorldGenLevel level) {
-		for (BlockPos blockPos : BlockPos.betweenClosed(pos.offset(-2, -2, -2) , pos.offset(2, 2, 2))) {
+		for (BlockPos blockPos : BlockPos.betweenClosed(pos.offset(-2, -2, -2), pos.offset(2, 2, 2))) {
 			if (level.getBlockState(blockPos).getFluidState().is(FluidTags.LAVA)) {
 				return false;
 			}
 		}
 
 		return random.nextInt(9) > 7
-				&& pos.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())
-				&& pos.getY() > level.getMinBuildHeight()
-				&& level.getBlockState(pos).is(Blocks.CALCITE);
+			&& pos.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())
+			&& pos.getY() > level.getMinBuildHeight()
+			&& level.getBlockState(pos).is(Blocks.CALCITE);
 	}
 }

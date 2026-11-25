@@ -111,12 +111,12 @@ public class NWFeatures {
 
 		private static TreeConfigurationBuilder grownFir() {
 			return new TreeConfiguration.TreeConfigurationBuilder(
-					BlockStateProvider.simple(NWBlocks.FIR_LOG.get()),
-					new StraightTrunkPlacer(7, 1, 2),
-					BlockStateProvider.simple(NWBlocks.FIR_LEAVES.get()),
-					new SpruceFoliagePlacer(UniformInt.of(1, 3), UniformInt.of(0, 1), UniformInt.of(3, 4)),
-					new TwoLayersFeatureSize(2, 0, 2))
-					.ignoreVines();
+				BlockStateProvider.simple(NWBlocks.FIR_LOG.get()),
+				new StraightTrunkPlacer(7, 1, 2),
+				BlockStateProvider.simple(NWBlocks.FIR_LEAVES.get()),
+				new SpruceFoliagePlacer(UniformInt.of(1, 3), UniformInt.of(0, 1), UniformInt.of(3, 4)),
+				new TwoLayersFeatureSize(2, 0, 2))
+				.ignoreVines();
 		}
 
 		public static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {

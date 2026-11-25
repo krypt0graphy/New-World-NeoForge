@@ -36,7 +36,7 @@ public class BurialSiteFeature extends Feature<NoneFeatureConfiguration> {
 		BlockPos origin = pContext.origin();
 		RandomSource random = pContext.random();
 
-		int width = random.nextIntBetweenInclusive(5,10);
+		int width = random.nextIntBetweenInclusive(5, 10);
 
 		BlockState bricks = Blocks.DEEPSLATE_BRICKS.defaultBlockState();
 		BlockState crackedBricks = Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState();
@@ -51,11 +51,10 @@ public class BurialSiteFeature extends Feature<NoneFeatureConfiguration> {
 			}
 		}
 
-		for (BlockPos pos :  BlockPos.betweenClosed(origin.offset(-width, 0, -width), origin.offset(width, 0, width))){
-			if (pos.getX() == origin.getX() || pos.getZ() == origin.getZ()){
+		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-width, 0, -width), origin.offset(width, 0, width))) {
+			if (pos.getX() == origin.getX() || pos.getZ() == origin.getZ()) {
 				placeBlock(worldGenLevel, pos, bricks, crackedBricks);
-			}
-			else{
+			} else {
 				placeBlock(worldGenLevel, pos, tiles, crackedTiles);
 			}
 		}
@@ -66,15 +65,15 @@ public class BurialSiteFeature extends Feature<NoneFeatureConfiguration> {
 			towerPositions.add(origin.offset(i, 0, -width));
 			towerPositions.add(origin.offset(-i, 0, width));
 
-			if (Math.abs(i) < width){
+			if (Math.abs(i) < width) {
 				for (int k = -width; k < width; k += 3) {
 					BlockPos currentPos = origin.offset(-i, 1, -k);
-					if (worldGenLevel.getRandom().nextFloat() < 0.3F){
+					if (worldGenLevel.getRandom().nextFloat() < 0.3F) {
 						placeBlock(worldGenLevel, currentPos, NWBlocks.TOMBSTONE.get().defaultBlockState().setValue(TombstoneBlock.FACING, Direction.from2DDataValue(worldGenLevel.getRandom().nextIntBetweenInclusive(2, 5))));
 						worldGenLevel.getBlockEntity(currentPos, NWBlockEntityTypes.TOMBSTONE.get()).ifPresent((blockEntity) ->
-								blockEntity.setLootTable(BuiltInLootTables.UNDERWATER_RUIN_SMALL, currentPos.asLong()));
+							blockEntity.setLootTable(BuiltInLootTables.UNDERWATER_RUIN_SMALL, currentPos.asLong()));
 					}
-					if (worldGenLevel.getRandom().nextFloat() > 0.6){
+					if (worldGenLevel.getRandom().nextFloat() > 0.6) {
 						worldGenLevel.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getHolder(CaveFeatures.SCULK_PATCH_DEEP_DARK).ifPresent((feature) -> {
 							feature.value().place(worldGenLevel, pContext.chunkGenerator(), random, currentPos);
 						});
@@ -85,21 +84,21 @@ public class BurialSiteFeature extends Feature<NoneFeatureConfiguration> {
 		placeBlock(worldGenLevel, origin.above(), NWBlocks.TOMBSTONE.get().defaultBlockState());
 
 		towerPositions.forEach(currentPos -> {
-			if (random.nextFloat() < 0.4){
+			if (random.nextFloat() < 0.4) {
 				int length = worldGenLevel.getRandom().nextIntBetweenInclusive(4, 7);
 
-				for (BlockPos pos : BlockPos.betweenClosed(currentPos.above(), currentPos.above(length))){
+				for (BlockPos pos : BlockPos.betweenClosed(currentPos.above(), currentPos.above(length))) {
 					placeBlock(worldGenLevel, pos, Blocks.POLISHED_DEEPSLATE_WALL.defaultBlockState());
 				}
-				placeBlock(worldGenLevel, currentPos.above(length+1), Blocks.REDSTONE_LAMP.defaultBlockState());
-				placeBlock(worldGenLevel, currentPos.above(length+2), Blocks.SCULK_SENSOR.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true));
+				placeBlock(worldGenLevel, currentPos.above(length + 1), Blocks.REDSTONE_LAMP.defaultBlockState());
+				placeBlock(worldGenLevel, currentPos.above(length + 2), Blocks.SCULK_SENSOR.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true));
 
 				Direction.stream().filter(direction -> direction.getAxis() != Direction.Axis.Y).forEach(direction -> {
-					placeBlock(worldGenLevel, currentPos.above(length+2).offset(direction.getNormal()), Blocks.DEEPSLATE_BRICKS.defaultBlockState());
-					placeBlock(worldGenLevel, currentPos.above(length+1).offset(direction.getNormal()), Blocks.DEEPSLATE_BRICK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
+					placeBlock(worldGenLevel, currentPos.above(length + 2).offset(direction.getNormal()), Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+					placeBlock(worldGenLevel, currentPos.above(length + 1).offset(direction.getNormal()), Blocks.DEEPSLATE_BRICK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
 				});
 
-				
+
 			}
 		});
 
@@ -107,9 +106,8 @@ public class BurialSiteFeature extends Feature<NoneFeatureConfiguration> {
 	}
 
 
-
-	private static void placeBlock(WorldGenLevel level, BlockPos pos, BlockState... states){
-		if (level.getBlockState(pos).isAir()){
+	private static void placeBlock(WorldGenLevel level, BlockPos pos, BlockState... states) {
+		if (level.getBlockState(pos).isAir()) {
 			level.setBlock(pos, Arrays.stream(states).toList().get(level.getRandom().nextInt(Arrays.stream(states).toList().size())), 3);
 		}
 	}

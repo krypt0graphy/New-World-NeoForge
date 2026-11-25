@@ -23,13 +23,13 @@ public class NMLIntegration {
 
 	public static void nmlRecipes(RecipeOutput recipeOutput) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, NWBlocks.TRIMMED_FIR_PLANKS, 3)
-				.pattern(" # ")
-				.pattern(" # ")
-				.pattern(" # ")
-				.define('#', FIR_PLANKS)
-				.group("trimmed_planks")
-				.showNotification(false)
-				.unlockedBy("has_fir_planks", InventoryChangeTrigger.TriggerInstance.hasItems(FIR_PLANKS))
-				.save(recipeOutput);
+			.pattern(" # ")
+			.pattern(" # ")
+			.pattern(" # ")
+			.define('#', FIR_PLANKS)
+			.group("trimmed_planks")
+			.showNotification(false)
+			.unlockedBy("has_fir_planks", InventoryChangeTrigger.TriggerInstance.hasItems(FIR_PLANKS))
+			.save(recipeOutput);
 	}
 }

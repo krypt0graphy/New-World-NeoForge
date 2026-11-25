@@ -28,7 +28,7 @@ public class BuriedBunkerFeature extends Structure {
 
 
 	public static final MapCodec<BuriedBunkerFeature> CODEC = RecordCodecBuilder.mapCodec(instance ->
-			instance.group(Structure.settingsCodec(instance)).apply(instance, BuriedBunkerFeature::new));
+		instance.group(Structure.settingsCodec(instance)).apply(instance, BuriedBunkerFeature::new));
 
 	public static boolean spawnChecks(Structure.GenerationContext context) {
 		ChunkPos chunkPos = context.chunkPos();
@@ -36,11 +36,11 @@ public class BuriedBunkerFeature extends Structure {
 		LevelHeightAccessor heightAccessor = context.heightAccessor();
 
 		return context.chunkGenerator().getFirstOccupiedHeight(
-				chunkPos.getMinBlockX() + random.nextInt(16),
-				chunkPos.getMinBlockZ() + random.nextInt(16),
-				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				heightAccessor,
-				context.randomState()
+			chunkPos.getMinBlockX() + random.nextInt(16),
+			chunkPos.getMinBlockZ() + random.nextInt(16),
+			Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+			heightAccessor,
+			context.randomState()
 
 		) < 150;
 	}
@@ -51,26 +51,25 @@ public class BuriedBunkerFeature extends Structure {
 		BlockPos pos = new BlockPos(chunkPos.getMiddleBlockPosition(0));
 		Registry<StructureTemplatePool> pools = pContext.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
 		HolderGetter<StructureTemplatePool> poolGetter = pools.asLookup();
-		if(!spawnChecks(pContext)) {
+		if (!spawnChecks(pContext)) {
 			return Optional.empty();
 		}
 		Optional<GenerationStub> structurePiecesGenerator = JigsawPlacement.addPieces(
-				pContext,
-				poolGetter.getOrThrow(NWStructureTypes.NWTemplatePools.BURIED_BUNKER),
-				Optional.empty(),
-				1,
-				pos.below(6),
-				false,
-				Optional.of(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
-				80,
-				PoolAliasLookup.EMPTY,
-				DimensionPadding.ZERO,
-				LiquidSettings.APPLY_WATERLOGGING
+			pContext,
+			poolGetter.getOrThrow(NWStructureTypes.NWTemplatePools.BURIED_BUNKER),
+			Optional.empty(),
+			1,
+			pos.below(6),
+			false,
+			Optional.of(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+			80,
+			PoolAliasLookup.EMPTY,
+			DimensionPadding.ZERO,
+			LiquidSettings.APPLY_WATERLOGGING
 		);
 		return structurePiecesGenerator;
 	}
 
-	
 
 	@Override
 	public StructureType<?> type() {

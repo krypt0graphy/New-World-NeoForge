@@ -12,6 +12,6 @@ public class NWBlockTags {
 	public static final TagKey<Block> TOMBSTONE_REPLACEABLE = blockTag("tombstone_replaceable");
 
 	public static TagKey<Block> blockTag(String name) {
-		return TagKey.create(Registries.BLOCK,  NewWorld.id(name));
+		return TagKey.create(Registries.BLOCK, NewWorld.id(name));
 	}
 }

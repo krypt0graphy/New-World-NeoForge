@@ -29,11 +29,11 @@ public class TombstoneBlock extends BaseEntityBlock {
 	public static final EnumProperty<AttachFace> FACE = BlockStateProperties.ATTACH_FACE;
 
 	public static final VoxelShape DOWN = Block.box(0, 0, 0, 16, 9, 16);
-	public static final VoxelShape UP = Block.box(0, 7, 0, 16, 16 ,16);
+	public static final VoxelShape UP = Block.box(0, 7, 0, 16, 16, 16);
 	public static final VoxelShape SOUTH = Block.box(0, 0, 0, 16, 16, 9);
-	public static final VoxelShape NORTH = Block.box(0, 0, 7, 16, 16 ,16);
-	public static final VoxelShape EAST = Block.box(0,0,0,9,16,16);
-	public static final VoxelShape WEST = Block.box(7, 0, 0, 16, 16,16);
+	public static final VoxelShape NORTH = Block.box(0, 0, 7, 16, 16, 16);
+	public static final VoxelShape EAST = Block.box(0, 0, 0, 9, 16, 16);
+	public static final VoxelShape WEST = Block.box(7, 0, 0, 16, 16, 16);
 
 	public static final MapCodec<TombstoneBlock> CODEC = simpleCodec(TombstoneBlock::new);
 
@@ -45,11 +45,11 @@ public class TombstoneBlock extends BaseEntityBlock {
 	public TombstoneBlock(BlockBehaviour.Properties p_49046_) {
 		super(p_49046_);
 		this.registerDefaultState(
-				this.stateDefinition.any()
-						.setValue(WATERLOGGED, false)
-						.setValue(CRACKED, false)
-						.setValue(FACING, Direction.NORTH)
-						.setValue(FACE, AttachFace.FLOOR)
+			this.stateDefinition.any()
+				.setValue(WATERLOGGED, false)
+				.setValue(CRACKED, false)
+				.setValue(FACING, Direction.NORTH)
+				.setValue(FACE, AttachFace.FLOOR)
 		);
 	}
 
@@ -108,8 +108,8 @@ public class TombstoneBlock extends BaseEntityBlock {
 			BlockState blockstate;
 			if (direction.getAxis() == Direction.Axis.Y) {
 				blockstate = this.defaultBlockState()
-						.setValue(FACE, direction == Direction.UP ? AttachFace.CEILING : AttachFace.FLOOR)
-						.setValue(FACING, pContext.getHorizontalDirection());
+					.setValue(FACE, direction == Direction.UP ? AttachFace.CEILING : AttachFace.FLOOR)
+					.setValue(FACING, pContext.getHorizontalDirection());
 			} else {
 				blockstate = this.defaultBlockState().setValue(FACE, AttachFace.WALL).setValue(FACING, direction.getOpposite());
 			}

@@ -7,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.SmithingTemplateItem;
 
-
 import java.util.List;
 
 public class AncientSmithingTemplateItem extends SmithingTemplateItem {
@@ -20,17 +19,21 @@ public class AncientSmithingTemplateItem extends SmithingTemplateItem {
 	}
 
 	public static Component makeAdditionalSlotDesc(String name) {
-		return Component.translatable(Util.makeDescriptionId("item", NewWorld.id( "smithing_template." + name + ".additional_slot_description")));
+		return Component.translatable(Util.makeDescriptionId("item", NewWorld.id("smithing_template." + name + ".additional_slot_description")));
 	}
+
 	public static Component makeBaseSlotDesc(String name) {
-		return Component.translatable(Util.makeDescriptionId("item", NewWorld.id( "smithing_template." + name + ".base_slot_description")));
+		return Component.translatable(Util.makeDescriptionId("item", NewWorld.id("smithing_template." + name + ".base_slot_description")));
 	}
+
 	public static Component makeIngredientText(String name) {
-		return Component.translatable(Util.makeDescriptionId("item", NewWorld.id( "smithing_template." + name + ".ingredients"))).withStyle(DESCRIPTION_FORMATTING);
+		return Component.translatable(Util.makeDescriptionId("item", NewWorld.id("smithing_template." + name + ".ingredients"))).withStyle(DESCRIPTION_FORMATTING);
 	}
+
 	public static Component makeAppliesToText(String name) {
-		return Component.translatable(Util.makeDescriptionId("item", NewWorld.id( "smithing_template." + name + ".applies_to"))).withStyle(DESCRIPTION_FORMATTING);
+		return Component.translatable(Util.makeDescriptionId("item", NewWorld.id("smithing_template." + name + ".applies_to"))).withStyle(DESCRIPTION_FORMATTING);
 	}
+
 	public static Component makeTitleText(String name) {
 		return Component.translatable(Util.makeDescriptionId("upgrade", NewWorld.id(name))).withStyle(TITLE_FORMATTING);
 	}

@@ -14,12 +14,12 @@ import java.util.function.Supplier;
 
 public class BLIntegration {
 	public static final BoatloadBoatType FIR = BoatloadBoatType.register(BoatloadBoatType.create(
-			NewWorld.id("fir"),
-			() -> NWBlocks.FIR_PLANKS.get().asItem(),
-			() -> NWItems.FIR_BOAT.getFirst().asItem(),
-			() -> NWItems.FIR_BOAT.getSecond().asItem(),
-			() -> NWItems.FIR_FURNACE_BOAT.get(),
-			() -> NWItems.LARGE_FIR_BOAT.get()
+		NewWorld.id("fir"),
+		() -> NWBlocks.FIR_PLANKS.get().asItem(),
+		() -> NWItems.FIR_BOAT.getFirst().asItem(),
+		() -> NWItems.FIR_BOAT.getSecond().asItem(),
+		() -> NWItems.FIR_FURNACE_BOAT.get(),
+		() -> NWItems.LARGE_FIR_BOAT.get()
 	));
 
 	public static final Supplier<Item> FIR_FURNACE_BOAT = () -> new FurnaceBoatItem(FIR);

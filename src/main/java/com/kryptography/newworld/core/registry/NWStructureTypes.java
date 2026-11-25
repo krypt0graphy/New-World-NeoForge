@@ -40,14 +40,14 @@ public class NWStructureTypes {
 
 		public static void bootstrap(BootstrapContext<StructureProcessorList> context) {
 			register(context, BURIED_BUNKER,
-					ImmutableList.of(new RuleProcessor(List.of(
-							new ProcessorRule(new RandomBlockMatchTest(Blocks.STONE, 0.1F), AlwaysTrueTest.INSTANCE, Blocks.INFESTED_STONE.defaultBlockState()),
-							new ProcessorRule(new RandomBlockMatchTest(Blocks.DIRT, 0.1f), AlwaysTrueTest.INSTANCE, Blocks.ROOTED_DIRT.defaultBlockState()),
-							new ProcessorRule(new RandomBlockMatchTest(Blocks.DIRT, 0.1f), AlwaysTrueTest.INSTANCE, Blocks.COARSE_DIRT.defaultBlockState()),
-							new ProcessorRule(new RandomBlockMatchTest(Blocks.DIRT, 0.05f), AlwaysTrueTest.INSTANCE, Blocks.AIR.defaultBlockState()),
-							new ProcessorRule(new RandomBlockMatchTest(Blocks.CHAIN, 0.1f), AlwaysTrueTest.INSTANCE, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true)),
-							new ProcessorRule(new RandomBlockMatchTest(Blocks.MOSSY_STONE_BRICK_STAIRS, 0.8f), AlwaysTrueTest.INSTANCE, Blocks.MOSSY_STONE_BRICK_SLAB.defaultBlockState())
-					))));
+				ImmutableList.of(new RuleProcessor(List.of(
+					new ProcessorRule(new RandomBlockMatchTest(Blocks.STONE, 0.1F), AlwaysTrueTest.INSTANCE, Blocks.INFESTED_STONE.defaultBlockState()),
+					new ProcessorRule(new RandomBlockMatchTest(Blocks.DIRT, 0.1f), AlwaysTrueTest.INSTANCE, Blocks.ROOTED_DIRT.defaultBlockState()),
+					new ProcessorRule(new RandomBlockMatchTest(Blocks.DIRT, 0.1f), AlwaysTrueTest.INSTANCE, Blocks.COARSE_DIRT.defaultBlockState()),
+					new ProcessorRule(new RandomBlockMatchTest(Blocks.DIRT, 0.05f), AlwaysTrueTest.INSTANCE, Blocks.AIR.defaultBlockState()),
+					new ProcessorRule(new RandomBlockMatchTest(Blocks.CHAIN, 0.1f), AlwaysTrueTest.INSTANCE, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true)),
+					new ProcessorRule(new RandomBlockMatchTest(Blocks.MOSSY_STONE_BRICK_STAIRS, 0.8f), AlwaysTrueTest.INSTANCE, Blocks.MOSSY_STONE_BRICK_SLAB.defaultBlockState())
+				))));
 		}
 
 		private static void register(BootstrapContext<StructureProcessorList> context, ResourceKey<StructureProcessorList> key, List<StructureProcessor> processors) {
@@ -67,15 +67,15 @@ public class NWStructureTypes {
 			Holder<StructureProcessorList> bunkerList = context.lookup(Registries.PROCESSOR_LIST).getOrThrow(NWProcessorLists.BURIED_BUNKER);
 
 			context.register(
-					BURIED_BUNKER,
-					new StructureTemplatePool(
-							empty,
-							ImmutableList.of(
-									Pair.of(StructurePoolElement.single(NewWorld.id("buried_bunker").toString(), bunkerList), 1),
-									Pair.of(StructurePoolElement.single(NewWorld.id("buried_bunker_empty").toString(), bunkerList), 10)
-							),
-							StructureTemplatePool.Projection.RIGID
-					)
+				BURIED_BUNKER,
+				new StructureTemplatePool(
+					empty,
+					ImmutableList.of(
+						Pair.of(StructurePoolElement.single(NewWorld.id("buried_bunker").toString(), bunkerList), 1),
+						Pair.of(StructurePoolElement.single(NewWorld.id("buried_bunker_empty").toString(), bunkerList), 10)
+					),
+					StructureTemplatePool.Projection.RIGID
+				)
 			);
 		}
 
@@ -91,10 +91,10 @@ public class NWStructureTypes {
 			HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
 
 			context.register(BURIED_BUNKER, new BuriedBunkerFeature(new Structure.StructureSettings(
-					biomes.getOrThrow(NWBiomeTags.HAS_BURIED_BUNKER),
-					Map.of(),
-					GenerationStep.Decoration.UNDERGROUND_STRUCTURES,
-					TerrainAdjustment.NONE
+				biomes.getOrThrow(NWBiomeTags.HAS_BURIED_BUNKER),
+				Map.of(),
+				GenerationStep.Decoration.UNDERGROUND_STRUCTURES,
+				TerrainAdjustment.NONE
 			)));
 		}
 
@@ -110,8 +110,8 @@ public class NWStructureTypes {
 			HolderGetter<Structure> structures = context.lookup(Registries.STRUCTURE);
 
 			context.register(BURIED_BUNKER, new StructureSet(
-					structures.getOrThrow(NWStructures.BURIED_BUNKER),
-					new RandomSpreadStructurePlacement(24, 4, RandomSpreadType.LINEAR, 1694767080)));
+				structures.getOrThrow(NWStructures.BURIED_BUNKER),
+				new RandomSpreadStructurePlacement(24, 4, RandomSpreadType.LINEAR, 1694767080)));
 		}
 
 		private static ResourceKey<StructureSet> createKey(String name) {
