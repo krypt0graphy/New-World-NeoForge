@@ -1,0 +1,35 @@
+{
+  "molding": "json",
+  "remolder": [
+    {
+      "type": "add",
+      "target": "pools[]",
+      "value": {
+        "bonus_rolls": 0.0,
+        "conditions": [
+          {
+            "chance": 0.15,
+            "condition": "minecraft:random_chance"
+          }
+        ],
+        "entries": [
+          {
+            "type": "minecraft:item",
+            "name": "newworld:mattock_crafting_template_head"
+          }
+        ],
+        "name": "newworld:mattock_crafting_template_head",
+        "rolls": 1.0
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "newworld:tombstone"
+      }
+    }
+  ],
+  "selector": "minecraft:loot_table/chests/ancient_city"
+}

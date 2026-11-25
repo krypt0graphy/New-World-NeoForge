@@ -1,0 +1,25 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "add",
+    "target": "pools[]",
+    "value": {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.15,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "newworld:mattock_crafting_template_shaft"
+        }
+      ],
+      "name": "newworld:mattock_crafting_template_shaft",
+      "rolls": 1.0
+    }
+  },
+  "selector": "minecraft:loot_table/chests/desert_pyramid"
+}

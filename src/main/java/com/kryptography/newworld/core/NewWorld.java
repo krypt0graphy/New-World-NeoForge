@@ -101,6 +101,7 @@ public class NewWorld {
 		gen.addProvider(server, new NWRecipeProvider(packOutput, lookup));
 		gen.addProvider(server, NWAdvancementProvider.create(packOutput, lookup, existingFileHelper));
 		gen.addProvider(server, new LootTableProvider(packOutput, Collections.emptySet(), List.of(new LootTableProvider.SubProviderEntry(NWChestLootProvider::new, LootContextParamSets.CHEST), new LootTableProvider.SubProviderEntry(NWBlockLootProvider::new, LootContextParamSets.BLOCK)), lookup));
+		gen.addProvider(server, new NWDataRemolderProvider(packOutput, lookup));
 		gen.addProvider(server, new NWDataMapProvider(packOutput, lookup));
 
 		gen.addProvider(client, new NWItemTagsProvider(packOutput, lookup, blockTagsProvider.contentsGetter(), existingFileHelper));

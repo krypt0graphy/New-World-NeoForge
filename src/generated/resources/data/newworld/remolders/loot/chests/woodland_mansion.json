@@ -1,0 +1,25 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "add",
+    "target": "pools[]",
+    "value": {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.85,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "newworld:illager_tome"
+        }
+      ],
+      "name": "newworld:illager_tome",
+      "rolls": 1.0
+    }
+  },
+  "selector": "minecraft:loot_table/chests/woodland_mansion"
+}
