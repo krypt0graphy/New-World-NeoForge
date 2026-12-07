@@ -26,7 +26,6 @@ import static com.kryptography.newworld.core.registry.NWItems.*;
 
 public class NWRecipeProvider extends BlueprintRecipeProvider {
 	public static final ModLoadedCondition WOODWORKS_LOADED = new ModLoadedCondition("woodworks");
-	public static final ModLoadedCondition BOATLOAD_LOADED = new ModLoadedCondition("boatload");
 	public static final ModLoadedCondition FARMERSDELIGHT_LOADED = new ModLoadedCondition("farmersdelight");
 	public static final ModLoadedCondition NOMANSLAND_LOADED = new ModLoadedCondition("nomansland");
 	public static final ModLoadedCondition BLOCKBOX_LOADED = new ModLoadedCondition("blockbox");
@@ -75,8 +74,6 @@ public class NWRecipeProvider extends BlueprintRecipeProvider {
 		planksFromLog(recipeOutput, FIR_PLANKS, NWItemTags.FIR_LOGS, 4);
 		woodFromLogs(recipeOutput, FIR_WOOD, FIR_LOG);
 		woodFromLogs(recipeOutput, STRIPPED_FIR_WOOD, STRIPPED_FIR_LOG);
-		woodenBoat(recipeOutput, FIR_BOAT.getFirst(), FIR_PLANKS);
-		chestBoat(recipeOutput, FIR_BOAT.getSecond(), FIR_BOAT.getFirst());
 		hangingSign(recipeOutput, FIR_HANGING_SIGNS.getFirst(), STRIPPED_FIR_LOG);
 
 		stoneSetRecipes(recipeOutput, LOAM, LOAM_STAIRS, LOAM_SLAB, LOAM_WALL);
@@ -143,7 +140,7 @@ public class NWRecipeProvider extends BlueprintRecipeProvider {
 		WoodworksRecipeProvider.baseRecipes(woodworksOutput, FIR_PLANKS.get(), FIR_SLAB.get(), FIR_BOARDS.get(), FIR_BOOKSHELF.get(), CHISELED_FIR_BOOKSHELF.get(), FIR_LADDER.get(), FIR_BEEHIVE.get(), FIR_CHEST.get(), TRAPPED_FIR_CHEST.get(), NewWorld.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(woodworksOutput, NWBlockFamilies.FIR_PLANKS_FAMILY, NWItemTags.FIR_LOGS, FIR_BOARDS.get(), FIR_LADDER.get(), NewWorld.MOD_ID);
 
-		BLIntegration.blRecipes(recipeOutput.withConditions(BOATLOAD_LOADED));
+		BLIntegration.blRecipes(recipeOutput);
 		FDIntegration.fdRecipes(recipeOutput.withConditions(FARMERSDELIGHT_LOADED));
 		NMLIntegration.nmlRecipes(recipeOutput.withConditions(NOMANSLAND_LOADED));
 		BBIntegration.bbRecipes(recipeOutput.withConditions(BLOCKBOX_LOADED));

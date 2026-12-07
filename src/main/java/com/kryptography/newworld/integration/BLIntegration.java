@@ -26,7 +26,6 @@ public class BLIntegration {
 	public static final Supplier<Item> LARGE_FIR_BOAT = () -> new LargeBoatItem(FIR);
 
 	public static void blRecipes(RecipeOutput output) {
-		BoatloadRecipeProvider.furnaceBoatBuilder(NWItems.FIR_FURNACE_BOAT, NWItems.FIR_BOAT.getFirst()).save(output);
-		BoatloadRecipeProvider.largeBoatBuilder(NWItems.LARGE_FIR_BOAT, NWItems.FIR_BOAT.getFirst(), NWBlocks.FIR_PLANKS.asItem()).save(output);
+		BoatloadRecipeProvider.boatRecipes(output, FIR);
 	}
 }
