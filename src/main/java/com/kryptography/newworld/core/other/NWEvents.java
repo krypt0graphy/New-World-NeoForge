@@ -1,4 +1,4 @@
-package com.kryptography.newworld.core.others;
+package com.kryptography.newworld.core.other;
 
 import com.kryptography.newworld.common.blocks.TombstoneBlock;
 import com.kryptography.newworld.common.blocks.entity.TombstoneBlockEntity;

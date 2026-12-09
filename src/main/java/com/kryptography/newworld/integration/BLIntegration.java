@@ -1,7 +1,7 @@
 package com.kryptography.newworld.integration;
 
 import com.kryptography.newworld.core.NewWorld;
-import com.kryptography.newworld.core.registry.NWBlocks;
+import com.kryptography.newworld.core.other.NWEnums;
 import com.kryptography.newworld.core.registry.NWItems;
 import com.teamabnormals.boatload.common.item.FurnaceBoatItem;
 import com.teamabnormals.boatload.common.item.LargeBoatItem;
@@ -15,9 +15,9 @@ import java.util.function.Supplier;
 public class BLIntegration {
 	public static final BoatloadBoatType FIR = BoatloadBoatType.register(BoatloadBoatType.create(
 		NewWorld.id("fir"),
-		() -> NWBlocks.FIR_PLANKS.get().asItem(),
-		() -> NWItems.FIR_BOAT.getFirst().asItem(),
-		() -> NWItems.FIR_BOAT.getSecond().asItem(),
+		NWEnums.FIR_BOAT_TYPE.getValue(),
+		() -> NWItems.FIR_BOAT.getFirst().get(),
+		() -> NWItems.FIR_BOAT.getSecond().get(),
 		() -> NWItems.FIR_FURNACE_BOAT.get(),
 		() -> NWItems.LARGE_FIR_BOAT.get()
 	));

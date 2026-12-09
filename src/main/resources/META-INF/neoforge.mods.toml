@@ -12,6 +12,7 @@ modId="${mod_id}"
 
 version="${mod_version}"
 logoFile="logo.png"
+enumExtensions="META-INF/enum_extensions.json"
 displayURL="https://github.com/krypt0graphy/New-World-NeoForge"
 
 displayName="${mod_name}"
@@ -19,9 +20,6 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 
 description='''${mod_description}'''
-
-[[mixins]]
-config="newworld.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
