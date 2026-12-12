@@ -5,7 +5,8 @@ import com.kryptography.newworld.core.registry.NWBlocks;
 import com.teamabnormals.blueprint.core.data.client.BlueprintBlockStateProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -36,6 +37,7 @@ public class NWBlockStateProvider extends BlueprintBlockStateProvider {
 		this.simpleBlock(NWBlocks.POTTED_POINTED_DRIPSTONE.get(), models().singleTexture("potted_pointed_dripstone", ResourceLocation.withDefaultNamespace("block/flower_pot_cross"), "plant", blockTexture(Blocks.POINTED_DRIPSTONE).withSuffix("_up_tip")).renderType("cutout"));
 
 		this.chiseledBookshelfBlock(CHISELED_FIR_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
+		this.shelfBlock(FIR_SHELF, STRIPPED_FIR_LOG);
 
 		this.block(NWBlocks.LOAM.get());
 		this.block(NWBlocks.LOAM_BRICKS.get());

@@ -3,6 +3,7 @@ package com.kryptography.newworld.core.data.server.tags;
 import com.kryptography.newworld.core.NewWorld;
 import com.kryptography.newworld.core.other.tags.CommonTags;
 import com.kryptography.newworld.core.other.tags.NWBlockTags;
+import com.kryptography.newworld.core.registry.NWBlocks;
 import com.teamabnormals.blueprint.core.other.tags.BlueprintBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -11,7 +12,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
-import com.kryptography.newworld.core.registry.NWBlocks;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -158,6 +158,7 @@ public class NWBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlueprintBlockTags.WOODEN_CHESTS).add(NWBlocks.FIR_CHEST.get());
 		this.tag(BlueprintBlockTags.WOODEN_TRAPPED_CHESTS).add(NWBlocks.TRAPPED_FIR_CHEST.get());
 		this.tag(BlueprintBlockTags.WOODEN_BOARDS).add(NWBlocks.FIR_BOARDS.get());
+		this.tag(BlueprintBlockTags.WOODEN_SHELVES).add(NWBlocks.FIR_SHELF.get());
 		this.tag(BlueprintBlockTags.LEAF_PILES).add(NWBlocks.FIR_LEAF_PILE.get());
 	}
 }

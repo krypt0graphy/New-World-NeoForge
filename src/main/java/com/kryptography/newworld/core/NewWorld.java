@@ -1,6 +1,5 @@
 package com.kryptography.newworld.core;
 
-import com.kryptography.newworld.core.registry.NWFeatures;
 import com.kryptography.newworld.core.data.client.NWBlockStateProvider;
 import com.kryptography.newworld.core.data.client.NWItemModelProvider;
 import com.kryptography.newworld.core.data.server.*;
@@ -13,6 +12,7 @@ import com.kryptography.newworld.core.other.NWCompat;
 import com.kryptography.newworld.core.registry.*;
 import com.kryptography.newworld.integration.FDIntegration;
 import com.kryptography.newworld.integration.Mods;
+import com.kryptography.newworld.integration.VBIntegration;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import com.teamabnormals.gallery.core.data.client.GalleryItemModelProvider;
 import net.minecraft.core.HolderLookup;
@@ -65,6 +65,10 @@ public class NewWorld {
 
 		if (Mods.FARMERSDELIGHT.isLoaded()) {
 			bus.addListener(FDIntegration::addBlockEntities);
+		}
+
+		if (Mods.VANILLABACKPORT.isLoaded()) {
+			bus.addListener(VBIntegration::addBlockEntityTypes);
 		}
 	}
 

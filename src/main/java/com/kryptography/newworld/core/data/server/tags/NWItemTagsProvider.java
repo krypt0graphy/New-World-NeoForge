@@ -1,11 +1,11 @@
 package com.kryptography.newworld.core.data.server.tags;
 
 import com.kryptography.newworld.core.NewWorld;
-import com.kryptography.newworld.core.registry.NWBlocks;
-import com.kryptography.newworld.core.registry.NWItems;
 import com.kryptography.newworld.core.other.tags.CommonTags;
 import com.kryptography.newworld.core.other.tags.NWBlockTags;
 import com.kryptography.newworld.core.other.tags.NWItemTags;
+import com.kryptography.newworld.core.registry.NWBlocks;
+import com.kryptography.newworld.core.registry.NWItems;
 import com.teamabnormals.blueprint.core.other.tags.BlueprintItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -73,6 +73,7 @@ public class NWItemTagsProvider extends ItemTagsProvider {
 		this.tag(BlueprintItemTags.WOODEN_CHESTS).add(NWBlocks.FIR_CHEST.get().asItem());
 		this.tag(BlueprintItemTags.WOODEN_TRAPPED_CHESTS).add(NWBlocks.TRAPPED_FIR_CHEST.get().asItem());
 		this.tag(BlueprintItemTags.WOODEN_BOARDS).add(NWBlocks.FIR_BOARDS.get().asItem());
+		this.tag(BlueprintItemTags.WOODEN_SHELVES).add(NWBlocks.FIR_SHELF.get().asItem());
 		this.tag(BlueprintItemTags.LEAF_PILES).add(NWBlocks.FIR_LEAF_PILE.get().asItem());
 		this.tag(BlueprintItemTags.FURNACE_BOATS).add(NWItems.FIR_FURNACE_BOAT.get());
 		this.tag(BlueprintItemTags.LARGE_BOATS).add(NWItems.LARGE_FIR_BOAT.get());

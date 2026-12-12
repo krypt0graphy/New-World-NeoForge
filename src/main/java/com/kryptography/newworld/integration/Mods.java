@@ -10,7 +10,8 @@ public enum Mods {
 	NOMANSLAND,
 	BLOCKBOX,
 	WOODWORKS,
-	BOATLOAD;
+	BOATLOAD,
+	VANILLABACKPORT;
 	private final String id;
 
 	Mods() {

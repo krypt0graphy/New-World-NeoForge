@@ -89,6 +89,7 @@ public class NWBlockLootProvider extends BlockLootSubProvider {
 		this.dropSelf(STRIPPED_FIR_PALISADE.get());
 		this.dropSelf(SPIKED_FIR_PALISADE.get());
 		this.dropSelf(FIR_SEAT.get());
+		this.dropSelf(FIR_SHELF.get());
 		this.dropSelf(FIR_PALISADE.get());
 	}
 

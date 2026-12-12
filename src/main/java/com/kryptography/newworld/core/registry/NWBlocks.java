@@ -1,17 +1,15 @@
 package com.kryptography.newworld.core.registry;
 
-import com.kryptography.newworld.core.registry.NWSoundEvents.NWSoundTypes;
 import com.kryptography.newworld.common.blocks.ChiseledFirBookshelfBlock;
 import com.kryptography.newworld.common.blocks.MossSproutsBlock;
 import com.kryptography.newworld.common.blocks.TombstoneBlock;
 import com.kryptography.newworld.common.worldgen.tree.FirTreeGrower;
 import com.kryptography.newworld.core.NewWorld;
-import com.kryptography.newworld.integration.BBIntegration;
-import com.kryptography.newworld.integration.FDIntegration;
-import com.kryptography.newworld.integration.Mods;
-import com.kryptography.newworld.integration.NMLIntegration;
+import com.kryptography.newworld.core.registry.NWSoundEvents.NWSoundTypes;
+import com.kryptography.newworld.integration.*;
 import com.mojang.datafixers.util.Pair;
 import com.teamabnormals.blueprint.common.block.BlueprintBeehiveBlock;
+import com.teamabnormals.blueprint.common.block.BlueprintShelfBlock;
 import com.teamabnormals.blueprint.common.block.LeafPileBlock;
 import com.teamabnormals.blueprint.common.block.LogBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
@@ -22,6 +20,7 @@ import com.teamabnormals.blueprint.common.block.sign.BlueprintWallHangingSignBlo
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallSignBlock;
 import com.teamabnormals.blueprint.core.api.BlockSetTypeRegistryHelper;
 import com.teamabnormals.blueprint.core.api.WoodTypeRegistryHelper;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil.WoodSetProperties;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
@@ -120,6 +119,10 @@ public class NWBlocks {
 	public static final DeferredBlock<Block> FIR_CABINET = BLOCKS.createBlock("fir_cabinet", Mods.FARMERSDELIGHT.isLoaded() ? FDIntegration.FIR_CABINET : () -> new Block(BlockBehaviour.Properties.of()));
 
 
+	//VB
+	public static final DeferredBlock<Block> FIR_SHELF = BLOCKS.createBlock("fir_shelf", Mods.VANILLABACKPORT.isLoaded() ? VBIntegration.FIR_SHELF : BlueprintShelfBlock::new);
+
+
 	public static void setupTabEditors() {
 		CreativeModeTabContentsPopulator.mod(NewWorld.MOD_ID)
 			.tab(BUILDING_BLOCKS)
@@ -162,6 +165,7 @@ public class NWBlocks {
 			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_beehive")), FIR_BEEHIVE)
 			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_bookshelf")), CHISELED_FIR_BOOKSHELF)
 			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "birch_chest")), FIR_CHEST)
+			.addItemsBefore(ofID(CompatUtil.BAMBOO_SHELF), FIR_SHELF)
 			.tab(REDSTONE_BLOCKS)
 			.addItemsBefore(ofID(ResourceLocation.fromNamespaceAndPath("woodworks", "trapped_birch_chest")), TRAPPED_FIR_CHEST);
 	}

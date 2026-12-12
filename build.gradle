@@ -45,7 +45,7 @@ neoForge {
         }
         data {
             data()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing-mod', 'blueprint'
         }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
@@ -102,6 +102,8 @@ dependencies {
     implementation "maven.modrinth:the-block-box:${blockbox_version}"
     implementation "maven.modrinth:no-mans-land:${nomansland_version}"
     implementation "com.teamabnormals:gallery:${minecraft_version}-${gallery_version}"
+    implementation "maven.modrinth:vanillabackport:${vanillabackport_file}"
+    implementation "maven.modrinth:platform:${platform_file}"
     runtimeOnly "com.terraformersmc:biolith-neoforge:3.0.9"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:19.21.0.247"
 }
@@ -120,6 +122,7 @@ tasks.withType(ProcessResources).configureEach {
             farmersdelight_version : farmersdelight_version,
             blockbox_version       : blockbox_version,
             gallery_version        : gallery_version,
+            vanillabackport_version: vanillabackport_version,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,

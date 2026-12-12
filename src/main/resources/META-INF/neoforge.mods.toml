@@ -83,3 +83,10 @@ description='''${mod_description}'''
     versionRange="[${gallery_version},)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="vanillabackport"
+    type="optional"
+    versionRange="[${vanillabackport_version},)"
+    ordering="NONE"
+    side="BOTH"
