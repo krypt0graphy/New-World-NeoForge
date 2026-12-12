@@ -140,6 +140,8 @@ public class NWRecipeProvider extends BlueprintRecipeProvider {
 		WoodworksRecipeProvider.baseRecipes(woodworksOutput, FIR_PLANKS.get(), FIR_SLAB.get(), FIR_BOARDS.get(), FIR_BOOKSHELF.get(), CHISELED_FIR_BOOKSHELF.get(), FIR_LADDER.get(), FIR_BEEHIVE.get(), FIR_CHEST.get(), TRAPPED_FIR_CHEST.get(), NewWorld.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(woodworksOutput, NWBlockFamilies.FIR_PLANKS_FAMILY, NWItemTags.FIR_LOGS, FIR_BOARDS.get(), FIR_LADDER.get(), NewWorld.MOD_ID);
 
+		shelf(recipeOutput, FIR_SHELF, STRIPPED_FIR_LOG);
+
 		BLIntegration.blRecipes(recipeOutput);
 		FDIntegration.fdRecipes(recipeOutput.withConditions(FARMERSDELIGHT_LOADED));
 		NMLIntegration.nmlRecipes(recipeOutput.withConditions(NOMANSLAND_LOADED));
