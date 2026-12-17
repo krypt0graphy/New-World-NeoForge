@@ -1,10 +1,10 @@
 package com.kryptography.newworld.core.registry;
 
 
-import com.kryptography.newworld.core.NewWorld;
 import com.kryptography.newworld.common.worldgen.features.BurialSiteFeature;
 import com.kryptography.newworld.common.worldgen.features.FallenLogFeature;
 import com.kryptography.newworld.common.worldgen.features.LoamSnowFeature;
+import com.kryptography.newworld.core.NewWorld;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;

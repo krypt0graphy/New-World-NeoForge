@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Supplier;
 
-import static com.kryptography.newworld.core.registry.NWBlocks.*;
+import static com.kryptography.newworld.core.registry.NWBlocks.FIR_PLANKS;
 
 public class NMLIntegration {
 	public static final Supplier<Block> TRIMMED_FIR_PLANKS = () -> new TrimmedPlankBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS));

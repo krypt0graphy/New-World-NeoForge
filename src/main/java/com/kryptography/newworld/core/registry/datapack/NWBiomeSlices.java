@@ -1,8 +1,8 @@
 package com.kryptography.newworld.core.registry.datapack;
 
-import com.mojang.datafixers.util.Pair;
 import com.kryptography.newworld.core.NewWorld;
 import com.kryptography.newworld.core.registry.NWBiomes;
+import com.mojang.datafixers.util.Pair;
 import com.teamabnormals.blueprint.common.world.modification.ModdedBiomeSlice;
 import com.teamabnormals.blueprint.core.registry.BlueprintBiomes;
 import com.teamabnormals.blueprint.core.registry.BlueprintDataPackRegistries;

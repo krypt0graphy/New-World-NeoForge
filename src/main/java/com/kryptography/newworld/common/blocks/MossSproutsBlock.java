@@ -1,8 +1,8 @@
 package com.kryptography.newworld.common.blocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.TallGrassBlock;
 import net.minecraft.world.level.block.state.BlockState;

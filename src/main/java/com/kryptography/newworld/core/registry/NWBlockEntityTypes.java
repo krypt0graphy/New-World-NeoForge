@@ -1,7 +1,7 @@
 package com.kryptography.newworld.core.registry;
 
-import com.kryptography.newworld.core.NewWorld;
 import com.kryptography.newworld.common.blocks.entity.TombstoneBlockEntity;
+import com.kryptography.newworld.core.NewWorld;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;

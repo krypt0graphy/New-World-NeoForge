@@ -1,8 +1,8 @@
 package com.kryptography.newworld.core.registry;
 
 import com.google.common.collect.ImmutableList;
-import com.kryptography.newworld.core.NewWorld;
 import com.kryptography.newworld.common.worldgen.structures.BuriedBunkerFeature;
+import com.kryptography.newworld.core.NewWorld;
 import com.kryptography.newworld.core.other.tags.NWBiomeTags;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Holder;
