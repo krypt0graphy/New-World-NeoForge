@@ -104,8 +104,8 @@ dependencies {
     implementation "com.teamabnormals:gallery:${minecraft_version}-${gallery_version}"
     implementation "maven.modrinth:vanillabackport:${vanillabackport_file}"
     implementation "maven.modrinth:platform:${platform_file}"
-    runtimeOnly "com.terraformersmc:biolith-neoforge:3.0.9"
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:19.21.0.247"
+    runtimeOnly "com.terraformersmc:biolith-neoforge:3.0.12"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:19.76.1.484"
 }
 
 tasks.withType(ProcessResources).configureEach {
